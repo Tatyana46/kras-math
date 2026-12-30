@@ -1,0 +1,66 @@
+/* hub.css — список игр (games.html). Стиль общий с разделами сайта: светлая шапка с Красом, белые карточки, фиолетовый и жёлтый. */
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{font-family:Rubik,system-ui,sans-serif;color:#2A1170;background:linear-gradient(180deg,#EADBFF,#F4EDFF 900px);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.gw{max-width:1320px;margin:0 auto;padding:16px 24px 10px}
+/* шапка раздела: насыщенный фиолетовый, как на главной; внизу светлая волна, на ней кнопки классов и Крас */
+.ghero{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:end;min-height:430px;border-radius:36px;padding:34px 36px 0 40px;box-shadow:0 18px 40px rgba(85,33,185,.3);
+ background:radial-gradient(420px 340px at 84% 52%,rgba(255,200,255,.6),transparent 70%),radial-gradient(700px 400px at 5% 0,rgba(140,90,255,.6),transparent 70%),linear-gradient(160deg,#5521B9 0%,#7B3FE3 48%,#945DED 78%,#B17DF3 100%)}
+.gwave,.gstars{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none}.gwave{bottom:0;height:170px}.gstars{top:0;height:300px}
+.gtx{align-self:stretch;display:flex;flex-direction:column;padding-bottom:30px}
+.ghero h1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-weight:900;font-size:clamp(36px,4.3vw,58px);line-height:1.05;letter-spacing:-1px;color:#fff;text-shadow:0 4px 0 #3E1590}
+.ghero h1 span{background:linear-gradient(#FFE16B,#FFB800);color:#2A1170;text-shadow:none;border-radius:20px;padding:6px 20px 9px;box-shadow:0 6px 0 #E08A00,inset 0 2px 0 rgba(255,255,255,.5)}
+.ghero p{font-size:19px;font-weight:500;line-height:1.45;color:#fff;margin:22px 0 26px;max-width:500px}
+/* кнопки классов того же вида, что .kcls на сайте */
+.ggr{display:flex;gap:10px;margin-top:auto;padding-top:30px}
+.ggr button{position:relative;white-space:nowrap;color:#fff;font-weight:900;font-size:24px;line-height:1.2;padding:12px 16px;border-radius:18px;background:linear-gradient(#A47CFF,#6A35F0);box-shadow:0 6px 0 #4419B8,0 12px 20px rgba(80,40,200,.28),inset 0 2px 0 rgba(255,255,255,.35)}
+.ggr button small{font-weight:700;font-size:16px}
+.ggr button:hover,.ggr .on{background:linear-gradient(#FFE16B,#FFB800);color:#1E1150;box-shadow:0 6px 0 #E08A00,0 12px 20px rgba(255,160,0,.32),inset 0 2px 0 rgba(255,255,255,.5)}
+.ggr button::after{content:"";position:absolute;left:50%;top:-31px;width:38px;height:28px;margin-left:-19px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cg stroke-linecap='round' fill='none'%3E%3Cg stroke='%23E08A00' stroke-width='9'%3E%3Cpath d='M11 13l7 18M31 8v20M52 14l-9 17'/%3E%3C/g%3E%3Cg stroke='%23FFC20E' stroke-width='7'%3E%3Cpath d='M11 12l7 18M31 7v20M52 13l-9 17'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:0;transform:translateY(8px) scale(.7);transition:opacity .2s,transform .2s;pointer-events:none}
+.ggr button:hover::after,.ggr .on::after{opacity:1;transform:none}
+.gowl{position:relative;text-align:center;padding:52px 0 16px}.gowl img{position:relative;height:280px;display:block;margin:0 auto;cursor:pointer}
+.gbub{position:relative;background:#fff;border-radius:18px;padding:11px 16px;font-weight:600;font-size:16px;line-height:1.3;display:inline-block;margin:0 0 14px;max-width:320px;box-shadow:0 8px 18px rgba(62,21,144,.22)}
+.gbub:after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-10px;border:10px solid transparent;border-bottom:0;border-top-color:#fff}
+.gcoin{position:absolute;right:22px;top:18px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:7px 14px;font-weight:800;font-size:18px;box-shadow:0 5px 0 #C9A6FF}.gcoin img{height:28px}
+/* предметы слегка движутся; места подобраны так, что они не касаются текста, кнопок и Краса */
+.gpr{position:absolute;pointer-events:none;z-index:-1;height:auto;animation:gpr 5s ease-in-out infinite alternate}
+@keyframes gpr{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+.g-rak{width:138px;left:51%;top:36px}.g-mol{width:78px;right:348px;top:176px;animation-delay:-2s}.g-med{width:82px;right:14px;bottom:100px;animation-delay:-3.5s}.g-pir{width:92px;right:330px;bottom:26px;animation-delay:-1s}
+/* рисунок игры */
+.gic{display:grid;place-items:center;flex:none;width:96px;height:96px;border-radius:24px;background:linear-gradient(150deg,#A06BFA,#5521B9);box-shadow:inset 0 2px 0 #fff6}
+.gic svg{width:72%;height:72%;display:block;overflow:visible}
+.gic.k1{background:linear-gradient(150deg,#5E92FF,#145AE3)}.gic.k2{background:linear-gradient(150deg,#8A55F0,#3E1590)}.gic.k3{background:linear-gradient(150deg,#C79BFF,#7B3FE3)}.gic.k4{background:linear-gradient(150deg,#4A7BF0,#5521B9)}
+/* вызов дня */
+.gday{display:flex;align-items:center;gap:22px;margin:22px 0 8px;background:linear-gradient(120deg,#FFE16B,#FFC93C);border-radius:28px;padding:18px 28px 18px 20px}
+.gday .gic{width:84px;height:84px}.gday div{flex:1}.gday h2{font-size:24px;font-weight:800;color:#3B1A00}.gday p{margin-top:5px;font-size:17px;color:#5A3300}
+.gbtn{flex:none;background:linear-gradient(#7B45F5,#5A2BD8);color:#fff;text-decoration:none;font-weight:700;font-size:18px;border-radius:18px;padding:15px 24px;box-shadow:0 5px 0 #3E1590}.gbtn:hover{filter:brightness(1.08)}
+/* карточки */
+#glist h2{font-size:28px;font-weight:800;margin:38px 0 16px}#glist h2 small{font-size:17px;font-weight:400;color:#5B4E8C;margin-left:10px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px}
+.gmc{display:flex;gap:18px;align-items:center;background:#fff;border:2px solid #fff;border-radius:26px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 10px 26px rgba(85,33,185,.12)}
+.gmc:hover{border-color:#945DED}.gmc:focus-visible,.gbtn:focus-visible,button:focus-visible{outline:3px solid #FFC20E;outline-offset:2px}
+.gb{flex:1;min-width:0;display:block}.gb b{display:block;font-size:20px;font-weight:700;line-height:1.2}.gb small{display:block;font-size:15px;line-height:1.4;color:#4B3B8C;margin:5px 0 9px}
+.gb i{display:flex;flex-wrap:wrap;gap:4px 14px;font-style:normal;font-size:15px;font-weight:600;color:#5521B9}.gb i em{font-style:normal;font-weight:400;color:#5B4E8C}.gb .gax{height:18px;vertical-align:-3px}
+.gnote{margin:38px 0 0;text-align:center;color:#5B4E8C;font-size:15px}.gnote button{color:#5521B9;font-weight:600;text-decoration:underline}
+.gplay{position:fixed;inset:0;z-index:100;background:#F4EDFF}.gplay[hidden]{display:none}.gplay iframe{width:100%;height:100%;border:0;display:block}
+/* отклик на наведение и нажатие; Крас неподвижен */
+.gmc,.gbtn,.ggr button{transition:transform .2s,box-shadow .16s,border-color .16s,background-color .16s}
+.gmc .gic{transition:transform .2s}
+@media(hover:hover){.gmc:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(85,33,185,.22)}.gmc:hover .gic{transform:scale(1.05)}.gbtn:hover{transform:translateY(-2px)}.ggr button:hover{transform:translateY(-5px)}}
+.gmc:active{transform:translateY(1px)}.gbtn:active,.ggr button:active{transform:translateY(3px)}
+@media(max-width:1240px){.ghero{grid-template-columns:minmax(0,1fr) 300px}.ggr{gap:8px}.ggr button{font-size:21px;padding:11px 12px}.ggr button small{font-size:14px}.g-mol,.g-pir{display:none}.g-med{right:12px}.gowl img{height:250px}}
+@media(max-width:1060px){.gstars,.g-rak,.g-med{display:none}.ghero{grid-template-columns:minmax(0,1fr) 220px;padding:28px 20px 0 26px}.gowl img{height:220px}.ggr button{flex:1 1 auto;padding:9px 6px 10px;border-radius:15px}.ggr button small{display:block;font-size:13px}.gbub{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.gpr{animation:none}}
+@media(max-width:760px){.gw{padding:10px 12px}.ghero{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding:22px 16px 0;border-radius:28px}.gtx{padding:0}.ghero h1{font-size:33px;flex-direction:column;align-items:flex-start}.ghero h1 span{border-radius:16px;padding:4px 14px 7px}.ghero p{font-size:16px;margin:18px 0 0}.gcoin{top:18px;right:16px;padding:5px 10px;font-size:16px}.ggr{gap:6px;padding-top:36px}.ggr button{font-size:21px;padding:9px 2px 10px}.ggr button{min-width:0}.ggr button:last-child{font-size:14px;padding:9px 5px 10px}.gowl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:22px 0 14px}.gowl img{height:170px}.gbub{margin:0;justify-self:end;max-width:190px}.gbub:after{left:auto;right:-9px;bottom:50%;margin:0 0 -10px;border:10px solid transparent;border-right:0;border-left-color:#fff}.gwave{height:150px}
+ .gday{flex-wrap:wrap;padding:16px;gap:14px}.gday .gic{width:64px;height:64px;border-radius:18px}.gday div{flex:1 1 60%}.gday h2{font-size:20px}.gday p{font-size:15px}.gbtn{width:100%;text-align:center}
+ #glist h2{font-size:24px;margin:28px 0 12px}#glist h2 small{display:block;margin:4px 0 0;font-size:15px}.ggrid{grid-template-columns:1fr;gap:12px}.gmc{padding:14px;gap:14px;border-radius:22px}.gic{width:80px;height:80px;border-radius:20px}}
+/* единый вызов дня: задания из gamify.js */
+.gday{flex-wrap:wrap;padding:24px 28px}.gday .gdt{flex:1 1 100%}.gday .gm-q3{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.gday .gm-i{color:#3B1A00}
+@media(max-width:1000px){.gday .gm-q3{grid-template-columns:1fr;gap:10px}}
+/* три задания вызова дня одной высоты */
+.gm-q3>li{display:flex}.gm-q3>li>a{flex:1;min-width:0;box-sizing:border-box}
+/* рост Краса как в баннерах остальных разделов (banner.css) */
+.gowl img[src*="/kras/"]{height:303px;width:auto;max-width:none;margin:-22px -50% 0 50%;translate:-50% 0}
+@media(max-width:1060px){.gowl img[src*="/kras/"]{height:238px;margin-top:-16px}}
+@media(max-width:760px){.gowl img[src*="/kras/"]{height:184px;margin:-12px -30px 0;translate:none}}

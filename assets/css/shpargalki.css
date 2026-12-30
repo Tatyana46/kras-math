@@ -1,0 +1,59 @@
+/* shpargalki.css — карточки шпаргалок (разметку строит shpargalki.js) */
+.sk-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:18px 0 34px}
+.sk{--c1:#8A54F0;--c2:#5B2AD6;--c3:#3F179F;--ink2:#fff;grid-column:span var(--a,2);display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--c3),0 18px 30px rgba(66,24,160,.24)}
+.sk-main{--c1:#FFDC5E;--c2:#FFBB0A;--c3:#D98E00;--ink2:#2A1260}
+.sk-txt{--c1:#4C86F7;--c2:#1C55DA;--c3:#123C9E}
+.sk-fig{--c1:#E866C8;--c2:#BE2C98;--c3:#8C1B6E}
+.sk-h{padding:12px 18px 13px;background:linear-gradient(180deg,var(--c1),var(--c2));color:var(--ink2);font-size:19px;line-height:1.25;font-weight:800;text-align:center;text-wrap:balance;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.sk-h mjx-container,.sk-h .katex{color:inherit}
+.sk-b{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 18px 22px;text-align:center;color:#1B0F4A;font-size:22px;line-height:1.5;font-weight:600}
+.sk-b>*{max-width:100%;margin-left:auto;margin-right:auto}
+.sk-b .mx,.sk-l{width:100%}
+.sk-b mjx-container[display=true]{margin:0!important}
+.sk-b .txc{margin:0;line-height:2}
+.sk-t{font-size:18px;line-height:1.6;font-weight:500;max-width:62ch!important;text-wrap:pretty}
+.sk-t b{font-weight:800;color:#4A1DB8}
+.sk-b ul,.sk-b ol{width:fit-content;margin:0 auto;padding-left:1.3em;text-align:left;font-size:18px;line-height:1.55;font-weight:500}
+.sk-b li+li{margin-top:8px}
+.sk-b li::marker{color:var(--c2);font-weight:800}
+.sk-fig .sk-b>svg{width:100%;max-width:400px;height:auto;max-height:250px;overflow:visible}
+.sk-c{font-size:16px;line-height:1.45;font-weight:500;color:#3B2A78;text-wrap:balance}
+.sk-b table{margin:0 auto;font-weight:600}
+.sk-b table.tb{font-size:18px;border-collapse:collapse}
+.sk-b table.tb td{border:2px solid #CDB9F6;padding:10px 16px;text-align:center}
+.sk-b table.sq td,.sk-b table.sq th{text-align:center;border-color:#CDB9F6;color:#1B0F4A}
+.sk-b table.sq th{background:#E9DDFF;color:#3F179F}
+.sk-b .ex{width:100%;text-align:left;font-size:17px}
+.shp>.sech{margin:34px 0 0;font-size:25px;line-height:1.2;color:#24135F}
+@media(max-width:1000px){.sk-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.sk{grid-column:span var(--b,1)}}
+@media(max-width:680px){.sk-g{grid-template-columns:minmax(0,1fr);gap:18px}.sk{grid-column:auto}.sk-h{font-size:18px}.sk-b{font-size:20px;padding:18px 12px 20px}.sk-t,.sk-b ul,.sk-b ol{font-size:17px}.sk-b table.tb{font-size:16px}.sk-b table.tb td{padding:8px}}
+/* широкая карточка с несколькими частями */
+.sk-b p{margin:0 auto;font-size:19px;line-height:1.6;font-weight:500;max-width:70ch}
+.sk-b h3{margin:14px auto 0;font-size:21px;color:#3F179F}
+.sk-b table.sq{font-size:17px}
+.sk-b table.sq td,.sk-b table.sq th{padding:6px}
+/* русские слова внутри формул: без утолщающего контура, иначе буквы слипаются */
+.sk mjx-container svg text{stroke:none;font-weight:600}
+
+/* лист A4 для кнопки «Скачать» (собирает shpargalki.js): этот блок держать последним */
+#skdoc{position:absolute;left:-20000px;top:0;width:794px;pointer-events:none}
+#skdoc .skpg{box-sizing:border-box;position:relative;width:794px;padding:38px 42px 0;font:500 16px/1.5 KMRubik,Rubik,system-ui,sans-serif;color:#1B0F4A;text-align:left}
+#skdoc .skpg+.skpg,#skdoc .skpg:only-child{height:1123px;overflow:hidden}
+#skdoc .shp{display:flow-root;margin:0;padding:0;max-width:none}
+#skdoc .sk-ph{display:flex;align-items:center;gap:16px;padding:0 0 9px;margin:0 0 14px;border-bottom:3px solid #6A35DE}
+#skdoc .sk-ph img{display:block;height:54px;width:auto;flex:none}
+#skdoc .sk-ph b{display:block;font-size:21px;line-height:1.2;font-weight:800;color:#24135F}
+#skdoc .sk-ph span{display:block;margin-top:3px;font-size:13px;line-height:1.3;font-weight:600;color:#5A4C8F}
+#skdoc .sk-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 12px}
+#skdoc .sk{grid-column:span var(--b,1);box-shadow:none;border:2px solid var(--c2);border-radius:14px}
+#skdoc .sk-h{padding:6px 12px;font-size:15px;box-shadow:none}
+#skdoc .sk-b{padding:11px 12px;gap:8px;font-size:16px;line-height:1.4}
+#skdoc :is(.sk-t,.sk-b p,.sk-b ul,.sk-b ol,.sk-b .ob-t,.sk-b table.tb){font-size:14px;line-height:1.45}
+#skdoc .sk-c{font-size:13px}
+#skdoc .sk-b :is(table.tb,.ob-t) :is(td,th){padding:5px 8px}
+#skdoc .sk-b table.sq{font-size:13px}
+#skdoc .sk-b table.sk-dl{font-size:9.5px}
+#skdoc .sk-b table.sk-dl :is(td,th){padding:5px 2px;font-size:inherit}
+#skdoc .sk-fig .sk-b>svg{max-width:300px!important;max-height:210px}
+#skdoc .sk-fig[style*="--b: 2"] .sk-b>svg,#skdoc .sk-fig[style*="--b:2"] .sk-b>svg{max-width:480px!important;max-height:230px}
+#skdoc .shp>.sech{margin:6px 0 9px;font-size:18px}

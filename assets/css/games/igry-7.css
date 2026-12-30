@@ -1,0 +1,49 @@
+/* Игры KrasMath, пакет 7. Подключается после igry-5.css: общий экран и настройки там. */
+.ms6{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.ln6{display:block;width:100%;height:auto;max-width:820px}.ctl[hidden],.now[hidden]{display:none!important}.ms6 .ctl .btn{min-width:240px}
+#play svg [tabindex]{cursor:pointer;outline:none}#play svg [tabindex]:focus-visible rect,#play svg [tabindex]:focus-visible circle{stroke:#E09A00;stroke-width:3}
+/* ---------- детектив ---------- */
+.dt7{align-items:start}.sus7{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;width:100%;max-width:470px}
+.su7{position:relative;aspect-ratio:1;display:grid;place-items:center;border-radius:18px;background:#fff;border:2px solid #DCCBFA;box-shadow:0 4px 0 #D5C2F6;overflow:hidden;color:#2A1170;transition:transform .14s,opacity .2s}
+.su7 svg{width:100%;height:100%;display:block}.su7 b{font-size:19px}.su7 svg+b{position:absolute;left:0;right:0;bottom:0;background:#F8F4FFee;font-size:13px;padding:3px 0;text-align:center}.su7 svg+b .mfrac{font-size:.8em}
+.su7.lg b{font-size:15px}.su7.lg svg+b{font-size:12px}.su7.fo{background:#F8F4FF}.su7.out{opacity:.38;box-shadow:none;transform:scale(.95)}.su7.out:after{content:"";position:absolute;inset:0;background:linear-gradient(45deg,transparent 48.6%,#C92A17 48.6% 51.4%,transparent 51.4%),linear-gradient(-45deg,transparent 48.6%,#C92A17 48.6% 51.4%,transparent 51.4%)}
+.su7.ok{border-color:#1C9A50;box-shadow:0 0 0 4px #BDEBCD}
+.qs7{display:flex;flex-direction:column;gap:7px}.qs7 button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:6px 12px;border-radius:13px;background:#F6F0FF;border:2px solid #E1D2FB;box-shadow:0 3px 0 #D5C2F6;font-size:15px;font-weight:600;line-height:1.25;text-align:left;color:#2A1170;transition:background-color .14s,transform .14s}.qs7 button:disabled{cursor:default}.qs7 button.on{background:#fff;box-shadow:none;border-color:#C7ABF7}
+.qs7 b{flex:none;min-width:44px;text-align:center;padding:3px 8px;border-radius:9px;font-weight:800}.qs7 .y{background:#DFF6E7;color:#0E6B34}.qs7 .n{background:#FFE6E1;color:#B32A16}
+/* ---------- капитан ---------- */
+#sea{display:block;width:min(100%,calc(100vh - 210px),480px);height:auto;cursor:pointer;touch-action:manipulation}#ship{transition:transform .55s ease-in-out;pointer-events:none}
+.vt7{display:grid;grid-template-columns:1fr 1fr;gap:9px}.vt7 button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:58px;padding:4px 6px;border-radius:15px;background:#F6F0FF;border:2px solid #E1D2FB;box-shadow:0 4px 0 #D5C2F6;font-size:19px;color:#2A1170;cursor:grab;transition:background-color .14s}
+.vt7 svg{width:38px;height:38px;flex:none}.vt7 button.on{background:#FFF3C4;border-color:#FFC20E;box-shadow:none}.vt7 button:disabled{cursor:default}.vt7 em{position:absolute;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:#5521B9;color:#fff;font:700 14px/24px Rubik,Arial,sans-serif;text-align:center}
+.nv7{line-height:1.7}.nv7+.nv7,.nv7+.stp{margin-top:9px}
+/* ---------- спор ---------- */
+#dr7{display:block;width:min(100%,500px);height:auto;margin-top:8px}.opts.th7{grid-template-columns:1fr;width:100%;margin:0;gap:10px}
+.opts.th7 .opt{position:relative;font-size:16px;line-height:1.25;font-weight:700;min-height:58px;padding:8px 12px;border-radius:18px 18px 18px 5px;text-align:center}.opts.th7.one .opt:not(.ok):not(.no){display:none}.opts.th7.one .opt.no{opacity:.6}
+#en5:empty{display:none}
+/* ---------- корень ---------- */
+#ln7{width:100%;display:grid;place-items:center}.sg7 rect,.in7 rect{transition:fill .12s}
+.sl7{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px}.sl7>div{display:flex;align-items:center;gap:7px}.sl7 b{font-size:21px;color:#5521B9}.sl7 button{min-width:104px;height:60px;border-radius:14px;background:#fff;border:3px dashed #C7ABF7;font-size:19px;font-weight:700;color:#2A1170;padding:2px 8px}.sl7 button.f{border-style:solid;background:#F6F0FF}.sl7 button.ok{background:#DFF6E7;border-color:#58C482}
+.tl7{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}.tl7 button{min-width:96px;height:60px;padding:2px 12px;border-radius:15px;background:linear-gradient(#945DED,#642ED7);box-shadow:0 4px 0 #3E178A;color:#fff;font-size:20px;cursor:grab}.tl7 button:disabled{opacity:.28;cursor:default}
+#ct7 .sl7 .mfrac,#ct7 .tl7 .mfrac{font-size:.8em}
+/* ---------- двери ---------- */
+.co7{display:flex;align-items:flex-end;justify-content:center;gap:12px;width:min(820px,100%);padding:18px 14px 12px;border-radius:24px;background:linear-gradient(#3B1F96 0 78%,#24125F 78%)}
+.dr7{flex:0 1 104px;min-width:0;text-align:center;perspective:420px}.dr7 span{position:relative;display:grid;place-items:center;height:142px;border-radius:14px 14px 4px 4px;background:linear-gradient(#A97BF5,#7B3FE3);border:4px solid #D9C4FF;transform-origin:left;transition:transform .7s ease;color:#fff}
+.dr7 b{font-size:26px;font-weight:800;position:relative;z-index:1}.dr7 s{position:absolute;right:8px;top:56%;width:10px;height:10px;border-radius:50%;background:#FFC20E}.dr7 small{display:block;margin-top:7px;height:20px;color:#E4D8FF;font-size:15px;font-weight:600}.dr7 em{font-style:italic}
+.dr7.q span{background:linear-gradient(#FFE16B,#FFC20E);border-color:#fff;color:#3B1A00}.dr7.q s{background:#7B3FE3}.dr7.op{border-radius:14px 14px 4px 4px;background:radial-gradient(circle at 50% 40%,#FFF9DC,#FFE27A 70%,transparent 71%)}.dr7.op span{transform:rotateY(-48deg);background:linear-gradient(#8FE8B1,#35B56C)}
+.dr7.lk{margin-left:12px}.ds7{align-self:center;color:#fff;font:700 30px Rubik,Arial,sans-serif}
+.lk7{width:min(430px,100%)}
+/* ---------- горнолыжник ---------- */
+#gr7{display:block;width:min(100%,calc((100vh - 230px)*1.36),620px);height:auto;border-radius:20px}#tr7{width:min(100%,620px);margin-top:10px}#tr7 svg{display:block;width:100%;height:auto}#tr7:empty{display:none}#tr7 small{display:block;font-size:15px;font-weight:600;color:#2A1170;margin-bottom:5px;text-align:center}
+.lg7{display:flex;flex-direction:column;gap:7px;font-size:15px;font-weight:500;color:#2A1170;background:#F8F4FF;border:2px solid #E1D9FA;border-radius:16px;padding:10px 12px}.lg7 span{display:flex;align-items:center;gap:9px}.lg7 svg{width:28px;height:28px;flex:none}
+#ct7 .opts{margin:0;width:100%}#ct7 .opt{min-height:70px;font-size:22px}
+@media(hover:hover){.qs7 button:not(:disabled):hover,.vt7 button:not(:disabled):hover{background:#EBDFFF}.su7:not(.out):hover{transform:translateY(-2px)}.sg7[tabindex]:hover rect{fill:#7B3FE333}.in7:hover rect{fill:#7B3FE31c}}
+@media(max-width:899px){
+ .ms6{gap:10px}.ms6 .ctl{width:100%}.sus7{gap:8px;max-width:380px}.su7 b{font-size:15px}.su7.lg b{font-size:11.5px}.su7.lg svg+b{font-size:10px}.su7 svg+b{font-size:12px}.su7{border-radius:14px}
+ .qs7{display:grid;grid-template-columns:1fr 1fr;gap:6px}.qs7 button{font-size:13px;padding:5px 8px;min-height:50px;gap:4px}.qs7 b{min-width:34px;padding:2px 5px}
+ #sea{width:min(100%,max(270px,calc(100vh - 430px)))}.vt7{grid-template-columns:repeat(3,1fr);gap:7px}.vt7 button{min-height:50px;font-size:16px;gap:3px}.vt7 svg{width:26px;height:26px}.nv7 br{display:none}
+ #dr7{width:min(100%,330px);margin:2px auto 0}.opts.th7{grid-template-columns:1fr 1fr;gap:8px}.opts.th7 .opt{font-size:14px;min-height:62px;padding:6px 7px}.opts.th7.one{grid-template-columns:1fr}.opts.th7.one .opt{min-height:44px}
+ .sl7{display:grid;grid-template-columns:1fr 1fr}.sl7 button{flex:1;min-width:0;height:52px}.tl7{gap:8px;margin-top:11px}.tl7 button{height:52px;min-width:74px;font-size:18px}
+ .co7{gap:5px;padding:12px 7px 7px}.dr7 span{height:88px;border-width:3px}.dr7 b{font-size:clamp(14px,4.4vw,22px)}.dr7 small{font-size:12px}.dr7 s{right:3px;width:7px;height:7px;top:72%}.dr7.lk{margin-left:3px}.ds7{font-size:20px}
+ .lg7{padding:7px 9px;font-size:14px;gap:4px}#gr7{width:min(100%,460px)}#ct7 .opt{min-height:58px}
+}
+@media(max-width:599px){.ln6 text{font-size:25px}.ln6 .bl7{font-size:30px}}
+@media(prefers-reduced-motion:reduce){#ship,.dr7 span{transition:none}}

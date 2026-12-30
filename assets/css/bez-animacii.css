@@ -1,0 +1,17 @@
+/* Движение на сайте (решение пользователя от 23.12.2026). Подключается последним, после shell.css.
+   Анимации Краса ведёт kras-anim.js: один раз при открытии, затем по наведению и после ответа (решение от 25.12.2026). Кнопки и карточки откликаются на наведение и нажатие, предметы (.d5) слегка движутся.
+   Сами по себе кнопки, блокнот и подписи не плавают. */
+.kras img,.kras img.hop,.owl,.v4 .owl,.owl.hop,.v4 .owl.hop,.b5owl,.v4 .b5owl,.kh-owl img,.mascot,.eye,.kbub,.kh-ic,.ring,.v4 .ring,.phero .pic,.v4 .note,.qcard,.v4 .bubble{animation:none!important}
+.btn,.b4,.kmdl,.opt,.chip,.gr,.ktile,.dtile,.tcard{animation-iteration-count:1!important}
+/* под курсором карточка поднимается ровно, без наклона: текст остаётся прямым и чётким */
+.dtile:hover{transform:translateY(-6px)}
+.gr:hover{transform:translateY(-5px)}
+.tcard:hover{transform:translateY(-3px)}
+.v4 .art4,.subj5 a,.gr,.btn,.dtile,.ktile,.tcard,.kmlogo,.kmpill a,.kmme,.kmdl,a.card,.card.tc{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,filter .2s ease}
+.kmlogo:hover,.kmme:hover{transform:translateY(-2px)}
+.kmlogo:active,.kmme:active{transform:translateY(2px)}
+.kmrep:hover{transform:translateY(-3px)}.kmrep:active{transform:translateY(3px)}.kmrep{transition:transform .2s ease}
+/* системная настройка «меньше движения» важнее */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
+/* появление раздела ждёт прокрутки; если скрипт не сработал, раздел всё равно виден */
+@media print{.reveal{opacity:1!important;transform:none!important}}

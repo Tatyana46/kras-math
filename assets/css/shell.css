@@ -1,0 +1,50 @@
+/* shell.css — общая шапка и подвал всех страниц (разметку строит assets/js/nav.js). */
+.kmh{position:relative;z-index:50;padding:14px 0 6px;font-family:Rubik,system-ui,sans-serif;pointer-events:none}
+.kmh *{box-sizing:border-box}
+.kmh a,.kmh .kmpill,.kmh .kmcap{pointer-events:auto}
+/* меню (решение пользователя 2026-12-23, 18:25): без полосы и любой другой плашки. Крупный логотип, восемь одинаковых
+   невысоких кнопок и круглая кнопка прогресса с человечком; при наведении кнопки приподнимаются и становятся жёлтыми */
+.kmh{--bh:clamp(36px,2.9vw,46px);--lh:clamp(60px,5.9vw,104px);--bg:clamp(5px,.6vw,11px);--fs:clamp(11.5px,1.15vw,17.5px)}
+.kmh .kmhd{width:calc(100% - 36px);max-width:1560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) repeat(8,calc(var(--fs)*7)) minmax(0,1fr);justify-content:center;gap:var(--bg);align-items:center}
+.kmh .kmpill,.kmh nav.kmroot{display:contents}
+.kmh .kmlogo,.kmh .kmroot a,.kmh .kmme{display:flex;align-items:center;justify-content:center;height:var(--bh);min-width:0;text-decoration:none!important}
+.kmh .kmlogo{height:var(--lh);justify-self:end;margin-right:clamp(2px,.5vw,12px)}.kmh .kmlogo img{height:100%;width:auto;display:block;flex:none;filter:drop-shadow(0 0 1.2px #fff) drop-shadow(0 0 1.2px #fff) drop-shadow(0 4px 7px rgba(40,10,110,.28))}
+.kmh .kmroot a,.kmh .kmme{border-radius:16px;color:#43189F!important;font-weight:600;font-size:var(--fs);line-height:1.2;white-space:nowrap;background:linear-gradient(180deg,#fff,#F1E8FF);box-shadow:0 5px 14px rgba(48,14,125,.2),inset 0 -2px 0 rgba(140,95,240,.16);transition:background .18s,color .18s,transform .18s,box-shadow .18s}
+.kmh .kmme{width:calc(var(--bh)*1.16)}.kmh .kmme svg{width:calc(var(--bh)*.56);height:auto}
+.kmh .kmroot a:hover,.kmh .kmme:hover{background:linear-gradient(180deg,#FFDF6B,#FFBE0B)!important;color:#33106F!important;transform:translateY(-3px);box-shadow:0 9px 18px rgba(48,14,125,.28)}
+.kmh .kmroot a:active,.kmh .kmme:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(48,14,125,.25)!important}
+.kmh .kmroot a.on,.kmh .kmme.on{background:linear-gradient(180deg,#FFDF6B,#FFBE0B)!important;color:#33106F!important}
+.kmh a:focus-visible{outline:3px solid #FFB800;outline-offset:2px}
+/* переключатель внутри страницы: класс, предмет, экзамен, статьи/шпаргалки */
+.kmseg{display:inline-flex;max-width:100%;gap:4px;padding:5px;background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(80,40,200,.13);overflow-x:auto;scrollbar-width:none}
+.kmseg a{flex:none;color:#4B1FC2;font:600 16px/1.2 Rubik,system-ui,sans-serif;padding:10px 17px;border-radius:15px;text-decoration:none!important}
+.kmseg a:hover{background:#F1E9FF}.kmseg a.on{background:linear-gradient(#7B45F5,#5A2BD8);color:#fff}.kmseg a:focus-visible{outline:3px solid #FFB800;outline-offset:-3px}
+/* прокрутка есть не на каждой странице: место под неё держим всегда, чтобы меню не сдвигалось */
+html{scrollbar-gutter:stable}
+body{min-height:100vh}
+.kmrep{text-align:center;margin:44px 24px 0;padding:0}
+.kmf{max-width:1320px;margin:0 auto;padding:16px 24px 28px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center;color:#6F63A0;font:500 14px/1.5 Rubik,system-ui,sans-serif;text-align:center}
+.kmrep button.kmerr{border:0;border-radius:14px;padding:9px 18px;cursor:pointer;background:linear-gradient(#FFD75A,#FFB800);box-shadow:0 4px 0 #E08A00;color:#3B1A00;font:700 15px Rubik,system-ui,sans-serif}
+.kmf{align-items:center}.kmsv label{display:block;font-weight:600;margin-bottom:6px}.kmsv textarea{width:100%;box-sizing:border-box;border:2px solid #E1D2FB;border-radius:16px;padding:12px 14px;font:16px/1.45 Rubik,system-ui,sans-serif;resize:vertical}
+.kmsv textarea:focus{outline:0;border-color:#7B3FE3}.kmerow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.kmsend{border:0;border-radius:15px;padding:12px 20px;cursor:pointer;background:linear-gradient(#945DED,#5521B9);box-shadow:0 4px 0 #3E1590;color:#fff;font:700 16px Rubik,sans-serif}
+/* телефон и узкое окно: логотип и человечек сверху, под ними восемь одинаковых кнопок в два ряда */
+@media(max-width:1000px){.kmh{--bh:38px;--lh:84px;--bg:8px}.kmh .kmhd{grid-template-columns:repeat(4,minmax(0,140px))}.kmh .kmlogo{order:-2;grid-column:span 3;margin:0;justify-self:start}.kmh .kmme{order:-1;justify-self:end;width:52px;height:46px}.kmh .kmme svg{width:27px}.kmh .kmroot a{font-size:clamp(11px,3.05vw,17px);border-radius:13px}}
+@media(max-width:680px){
+ .kmh{padding:4px 0 4px}.kmh .kmhd{width:calc(100% - 16px)}
+ .kmseg a{font-size:15px;padding:9px 13px}
+}
+@media print{.kmh,.kmf,.kmrep{display:none!important}}
+
+/* окно «Сообщить об ошибке»: фото */
+.kmph{display:flex;align-items:center;gap:12px;margin:12px 0 0;border:2px dashed #CDBBFA;border-radius:16px;padding:12px 14px;background:#FAF7FF;color:#5B4E8C;font:500 14px/1.4 Rubik,system-ui,sans-serif}
+.kmph.over{border-color:#7B3FE3;background:#F1E9FF}.kmph>span{flex:1;min-width:0}
+.kmph img{width:84px;height:64px;object-fit:cover;border-radius:10px;background:#EFE6FF}.kmph img[hidden],.kmph [hidden]{display:none}
+.kmph input{position:absolute;width:1px;height:1px;opacity:0}.kmsv .kmph label{display:inline-block;margin:0;cursor:pointer;color:#5521B9;font-weight:700;text-decoration:underline}
+.kmph input:focus-visible+label{outline:3px solid #FFB800;outline-offset:2px;border-radius:6px}
+.kmst{min-height:1.4em}.kmst.bad{color:#B3123F!important}.kmsend:disabled{opacity:.6;cursor:default}
+
+/* «Сообщить об ошибке» у задания (oshibka-zadanie.js) */
+/* в итогах флажок стоит в правом верхнем углу карточки, в заданиях рядом с остальными кнопками */
+.kmoshr{float:right;margin:0 0 6px 12px}
+.kmsv .kmzad{margin:-4px 0 12px;color:#5B4E8C;font:500 15px/1.4 Rubik,system-ui,sans-serif;overflow-wrap:anywhere}
+@media print{.kmosh,.kmoshr{display:none!important}}

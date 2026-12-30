@@ -1,0 +1,36 @@
+/* Таблица-черновик в заданиях на соответствие (assets/js/sootv.js), ответ вводят в поле под ней */
+table.svt:not(.svown){border-collapse:separate;border-spacing:0;border:2px solid #D9C4FF;border-radius:14px;overflow:hidden;background:#fff;margin:0;font-family:Rubik,"Segoe UI",sans-serif}
+table.svt:not(.svown) :is(th,td){width:58px;min-width:58px;padding:0;text-align:center;border:0;border-left:2px solid #D9C4FF}
+table.svt:not(.svown) :is(th,td):first-child{border-left:0}
+table.svt:not(.svown) th{height:36px;background:#F1E9FF;color:#5521B9;font-weight:700;font-size:17px;border-bottom:2px solid #D9C4FF}
+table.svt:not(.svown) td{height:52px}
+table.svt td.svd{padding:0!important}
+.svc{display:block;box-sizing:border-box;width:100%;min-width:52px;height:52px;margin:0;padding:0;border:0;border-radius:0;background:#fff;color:#1E1150;font:700 22px Rubik,"Segoe UI",sans-serif;text-align:center;outline:none}
+.svown .svc{height:46px;font-size:19px}
+.svc:focus{background:#FFF6D6;box-shadow:inset 0 0 0 3px #7B3FE3}
+.svp{margin:12px 0}
+.svt+.svp{margin:12px 0 0}
+#kmdoc table.svt td{height:34px}
+/* рисунок общего условия ОГЭ 1–5 целиком помещается на экране */
+.story .figwrap svg{max-width:100%;height:auto}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.layout>*{min-width:0}}
+@media(max-width:560px){table.svown :is(th,td){padding:5px 3px!important;font-size:14px}.svown .svc{min-width:44px}}
+/* PDF: рисунки, стоящие в ряд, умещаются по ширине листа; таблица для ответа с полной рамкой */
+#kmdoc .two>div{min-width:0}
+#kmdoc .two svg{max-width:100%;height:auto}
+#kmdoc table.svt:not(.svown){border-collapse:collapse;border:1.5px solid #B79CF0;border-radius:0}
+#kmdoc table.svt:not(.svown) :is(th,td){border:1.5px solid #B79CF0!important}
+/* условия: воздух вокруг двух столбцов и вариантов с дробями; ряд графиков на телефоне */
+.q .two,.kdq .two{margin-top:12px}
+.opts li:has(.mfrac){margin:9px 0}
+@media(max-width:560px){.two[style*="1fr 1fr 1fr"]{grid-template-columns:1fr 1fr!important}}
+.txp{font-family:Rubik,"Segoe UI",sans-serif;font-weight:400;font-size:.84em}
+@media(max-width:560px){table.tb{display:block;max-width:100%;overflow-x:auto;font-size:13px}table.tb :is(th,td){padding:5px 5px!important}}
+/* таблицы внутри общего условия заданий 1–5 */
+details table{border-collapse:collapse}
+details table th,details table td{border:1px solid #D9C4F2;padding:7px 10px;text-align:center;vertical-align:middle}
+details table th{background:#F1E8FD}
+/* стрелки над векторами видны; строки с дробями не налезают друг на друга; решение без растянутых пробелов */
+.katex svg{max-width:none!important}
+.katex .base:has(.mfrac){padding:2px 0}
+.p2sol p{text-align:left!important}

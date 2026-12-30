@@ -1,0 +1,45 @@
+/* Задания экзаменов в тренажёрах: пометки и оформление условия, рисунков, таблиц и решений */
+.kmist{position:fixed;left:0;top:0;width:1100px;height:800px;border:0;opacity:0;pointer-events:none;z-index:-1;transform:scale(.01);transform-origin:0 0}
+.kmetk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;line-height:1.2}
+.kmetk b{font:800 14px/1.2 Rubik,system-ui,sans-serif;color:#fff;border-radius:999px;padding:6px 14px;background:linear-gradient(#8A63FF,#5B2EE8);box-shadow:0 3px 0 #3A18A8;white-space:nowrap}
+.kmetk b.o{color:#24135F;background:linear-gradient(#FFDB58,#FFC21A);box-shadow:0 3px 0 #D99400}
+.kmekz{--ink:#1E1150;--mut:#5A4C8F;--line:#E1D9FA;--soft:#F1ECFF;--acc:#5B2EE8;--acc2:#7B4DFF;text-align:left;font-weight:500;line-height:1.6;letter-spacing:0}
+span.kmekz{font-weight:inherit;line-height:inherit}
+.q .kmekz{font-size:19px}
+.kmekz i{font-style:italic}
+.kmekz .katex{font-size:1.12em;font-weight:400;color:inherit}
+.kmekz .katex .mfrac .frac-line{border-bottom-width:.06em}
+.kmekz .katex svg{max-width:none!important}
+.kmekz .katex .base:has(.mfrac){padding:2px 0}
+.kmekz .mx:has(.mfrac){display:inline-block;padding:4px 0}
+.kmekz p{margin:.5em 0}.kmekz>p:first-child,.kmekz .kmq>p:first-child{margin-top:0}.kmekz p:last-child{margin-bottom:0}
+.kmekz .figwrap{margin:14px 0 4px}
+.kmekz svg{max-width:100%;height:auto}.kmekz .katex svg{height:inherit}
+.kmekz .fig,.kmekz .figwrap>svg,.kmekz .p2fig>svg{display:block;margin-left:0;margin-right:auto}
+.kmekz .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;font-size:.92em;line-height:1.15}
+.kmekz .fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px}.kmekz .fr>span:last-child{padding:0 3px}
+.kmekz .ov{border-top:1.3px solid currentColor;padding:0 1px}
+.kmekz .vec{position:relative;display:inline-block;font-style:italic}
+.kmekz .vec::after{content:"";position:absolute;left:5%;right:0;top:-.1em;height:.35em;background:no-repeat right center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 6' preserveAspectRatio='none'%3E%3Cpath d='M0 3h17' stroke='%231E1150' stroke-width='1.2'/%3E%3Cpath d='M14 0.5l5 2.5-5 2.5' fill='none' stroke='%231E1150' stroke-width='1.2'/%3E%3C/svg%3E")}
+.kmekz table{display:table;border-collapse:collapse;margin:12px 0;font-size:16px;background:#fff;max-width:100%}
+.kmekz table :is(td,th){border:1px solid #D9C4FF;padding:6px 10px;text-align:center;vertical-align:middle}
+.kmekz table th{background:#F1E9FF;font-weight:700}
+.kmekz table.svt td:empty{height:34px;min-width:44px}
+.kmekz table.kmcr td:first-child{text-align:left}.kmekz table.kmcr{font-size:14.5px}
+.kmekz :is(ol,ul){margin:.5em 0;padding-left:1.5em}.kmekz li{margin:.35em 0}
+.kmekz .two{margin-top:12px}.kmekz .st{background:none;border:0;padding:0;margin:4px 0;border-radius:0}.kmekz .tail{margin-top:10px}
+.kmekz .txp{font-weight:400;font-size:.84em}
+.stl .kmekz{font-size:17px;font-weight:400;line-height:1.7}
+.stl li:has(>.kmekz){margin:8px 0}
+.stl .kms .p2fig{margin:4px 0 10px}
+.fb .kmcr{margin-top:14px}
+#kmdoc .kmetk{margin:0 0 6px}#kmdoc .kmetk b{font-size:12px;padding:3px 10px;box-shadow:none}
+#kmdoc .kmekz{font-size:inherit;font-weight:inherit;line-height:1.5}
+@media(max-width:560px){.q .kmekz{font-size:17px}.kmekz table{font-size:13px}.kmekz table :is(td,th){padding:5px 4px}.kmekz .two[style*="1fr 1fr 1fr"]{grid-template-columns:1fr 1fr!important}}
+.kmekz .opts{display:block;margin:8px 0 0;padding-left:0;list-style:none}.kmekz .opts li{margin:4px 0}.kmekz .opts li:has(.mfrac){margin:9px 0}
+.kmekz .figrow{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}.kmekz .figcol{text-align:center}.kmekz .figcap{font-size:13px;color:#5A4C8F;margin-top:2px}
+.kmekz .p2h{font-weight:700;font-style:italic}
+/* общее условие заданий 1–5 ОГЭ в вариантах и сериях index.html#oge */
+.kmstory{font-size:17px;margin-top:10px}.kmst{overflow:hidden}.rl .card .kmekz p{color:inherit}
+#kmdoc .kmstory,.pblock .kmstory{font-size:inherit;margin:0}
+@media(max-width:560px){.kmstory{font-size:15.5px}}

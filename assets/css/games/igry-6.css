@@ -1,0 +1,36 @@
+/* Игры KrasMath, пакет 6. Подключается после igry-5.css: общий экран и настройки там. */
+.ms6{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.ln6{display:block;width:100%;height:auto;max-width:820px}.ln6 [tabindex]{cursor:pointer;outline:none}.ln6 [tabindex]:focus-visible rect,.ln6 [tabindex]:focus-visible circle:nth-child(2){stroke:#FFC20E;stroke-width:4}
+.ms6 .ctl .btn,.g5 .ctl[hidden]{min-width:240px}.ctl[hidden],.now[hidden]{display:none!important}
+.an6{width:min(620px,100%)}
+/* ---------- орбита ---------- */
+#orb{display:block;width:min(100%,calc(100vh - 230px),470px);height:auto;touch-action:none;cursor:pointer}
+.sr6{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:18px;color:#2A1170;margin-bottom:10px}.sr6 .mfrac{font-size:1em}
+.cn6{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.cn6 button{min-width:56px;min-height:50px;padding:4px 10px;border-radius:14px;background:#F6F0FF;border:2px solid #E1D2FB;box-shadow:0 3px 0 #D5C2F6;font-size:17px;font-weight:700;color:#2A1170;transition:background-color .14s,transform .14s}
+.cn6 button.on{background:#FFC20E;border-color:#E09A00;box-shadow:0 1px 0 #E09A00;transform:translateY(2px)}
+/* ---------- бал масок ---------- */
+.mk6{display:grid;place-items:center;min-height:190px}.mc6{position:relative;width:310px;padding:0 0 18px;border-radius:26px;background:#F8F4FF;border:3px solid #C7ABF7;box-shadow:0 7px 0 #D5C2F6;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:grab;color:#2A1170}
+.mc6 svg{width:190px;margin-top:-26px;overflow:visible}.mc6 b{font-size:27px}
+.opts.tw6{width:min(720px,100%);margin:0}.opts.tw6 .opt{font-size:23px;min-height:72px}.opt:disabled{cursor:default}
+/* ---------- исток ---------- */
+.rv6 .opt{border-radius:20px 20px 34px 34px;background:linear-gradient(#EAF4FF,#CFE6FF);border-color:#9CCBFA;box-shadow:0 5px 0 #8ABDF0}
+.rs6{width:min(640px,96%);height:52px;margin:-10px 0 -14px}.rq6{min-width:min(420px,100%);text-align:center;font-size:27px;font-weight:700;color:#fff;background:linear-gradient(#3E86F5,#145AE3);border-radius:24px;padding:16px 26px;box-shadow:0 6px 0 #0D3FA6}
+/* ---------- маяки ---------- */
+.sy6{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mr6{width:min(820px,100%);background:#F8F4FF;border:2px solid #E1D9FA;border-radius:20px;padding:10px 12px 4px;opacity:.8}.mr6.act{opacity:1;border-color:#7B3FE3;background:#fff}.mr6.dn{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;padding:12px;opacity:1}
+.mt6{display:inline-flex;align-items:center;gap:9px;font-size:19px;color:#2A1170}.mt6:before{content:"";width:16px;height:16px;border-radius:50%;background:#F0A400;box-shadow:0 0 0 4px #FFE9A8}.mt6.c1:before{background:#E54CBF;box-shadow:0 0 0 4px #FAD3F0}
+.act .ax6{touch-action:none;cursor:pointer}.ct6{align-items:center}.ct6 span{font-size:16px;font-weight:600;color:#2A1170}.ct6 button{min-height:44px}
+/* ---------- созвездие ---------- */
+.sk6{cursor:pointer}.tb6{border-collapse:separate;border-spacing:4px;width:100%;margin-top:12px;color:#2A1170;font-size:17px;font-weight:700;text-align:center}.tb6 th,.tb6 td{background:#F8F4FF;border:2px solid #E1D9FA;border-radius:9px;height:42px;width:16.6%}.tb6 th{background:#EBDFFF}
+.zq6{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}.zq6>div{display:flex;align-items:center;gap:7px}.zq6 b{width:26px;font-size:20px;color:#2A1170}.zq6 button{flex:1;min-height:46px;border-radius:13px;background:#F6F0FF;border:2px solid #E1D2FB;box-shadow:0 3px 0 #D5C2F6;font-size:17px;color:#2A1170;padding:2px}.zq6 button.on{background:#FFC20E;border-color:#E09A00}.zq6 button.ok{background:#DFF6E7;border-color:#58C482}
+.opts.on6{grid-template-columns:1fr;width:100%;margin:0;gap:10px}.opts.on6 .opt{font-size:21px;min-height:58px;padding:7px}
+@media(max-width:899px){
+ #orb{width:min(100%,max(250px,calc(100vh - 440px)))}.sr6{font-size:16px;flex-direction:row;flex-wrap:wrap;justify-content:center;margin-bottom:6px;gap:4px 16px}.cn6 button{min-width:48px;min-height:46px;font-size:15px;padding:3px 7px}.cn6{gap:6px}
+ .ms6{gap:10px}.ms6 .ctl{width:100%}.mk6{min-height:150px}.mc6{width:260px}.mc6 svg{width:150px}.mc6 b{font-size:22px}
+ .opts.tw6{gap:9px}.opts.tw6 .opt{font-size:17px;min-height:64px;padding:8px 4px}.rq6{font-size:20px;padding:12px 14px}
+ .ln6{min-height:0}.mr6{padding:7px 4px 2px}.mt6{font-size:17px;margin-left:8px}
+ .tb6{margin-top:6px;font-size:15px}.tb6 th,.tb6 td{height:36px}.zq6 button{min-height:42px}.zq6{gap:7px}.on6 .opt{min-height:52px}
+}
+@media(max-width:599px){.opts.rv6{grid-template-columns:1fr}.opts.rv6 .opt{min-height:54px}.rs6{height:30px}.opts.on6{grid-template-columns:1fr 1fr}.opts.on6 .opt{font-size:16px}
+ .dt6 text,.ax6 text{font-size:32px}.dt6 text{transform:translateY(5px)}}
+@media(max-height:690px) and (min-width:900px){.mk6{min-height:160px}}

@@ -1,0 +1,15 @@
+/* Увеличение рисунков к заданиям (assets/js/uvelich.js) */
+svg.uvf,svg.uvf *{cursor:zoom-in}
+svg.uvf:focus-visible,.uvd button:focus-visible{outline:3px solid #7B3FE3;outline-offset:2px}
+html.uvl{overflow:hidden}
+.uvd{box-sizing:border-box;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:12px;border:0;background:rgba(30,17,80,.62);overflow:hidden}
+.uvd[open]{display:flex;flex-direction:column;gap:10px}
+.uvd::backdrop{background:none}
+.uvt{display:flex;justify-content:flex-end;gap:8px;flex:none}
+.uvt button{all:unset;box-sizing:border-box;min-width:48px;height:46px;padding:0 14px;border-radius:14px;text-align:center;cursor:pointer;font:700 24px/46px Rubik,system-ui,sans-serif;color:#4B1FC2;background:#fff}
+.uvt .uvx{padding:0 20px;font-size:16px}
+.uvt button:hover{background:#EDE2FF}.uvt button:disabled{opacity:.55;cursor:default}
+.uvs{position:relative;flex:1;min-height:0;border-radius:18px;background:#FBF8FF;overflow:hidden;touch-action:none;cursor:grab;outline:0;user-select:none;-webkit-user-select:none}
+.uvs:active{cursor:grabbing}
+.uvs>svg{position:absolute;left:0;top:0;transform-origin:0 0}
+@media print{.uvd{display:none!important}}

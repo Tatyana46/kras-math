@@ -1,0 +1,11 @@
+/* Карточки тем заданий 1–5 ОГЭ: тот же вид, что у карточек разделов на главной (.v4 .tile4). Разметку выводит oge-temy.js */
+.tmgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:82px 24px;margin:76px 0 40px}
+.tmc{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;justify-content:flex-start;cursor:pointer;padding:126px 70px 26px 24px;border-radius:32px;color:#fff;background:linear-gradient(160deg,#A47CFF,#6A35F0);box-shadow:0 16px 32px rgba(80,40,200,.25),inset 0 2px 0 rgba(255,255,255,.35);font-family:Rubik,system-ui,sans-serif;transition:transform .25s}
+.tmc:is(:nth-child(8n+2),:nth-child(8n+4),:nth-child(8n+5),:nth-child(8n+7)){background:linear-gradient(160deg,#FFE16B,#FFB800);color:#1E1150}
+.tmc img{position:absolute;left:18px;top:-54px;height:168px;width:auto;max-width:calc(100% - 36px);object-fit:contain;transition:transform .35s}
+.tmc b{display:block;font-size:24px;font-weight:900;line-height:1.12;margin:0 0 8px}.tmc span{display:block;font-size:16px;line-height:1.35}
+.tmc::after{content:"→";position:absolute;right:20px;bottom:22px;width:44px;height:44px;border-radius:50%;background:#fff;color:#5A2BD8;display:grid;place-items:center;font:900 21px/1 Rubik,system-ui,sans-serif;box-shadow:0 4px 10px rgba(0,0,0,.15);transition:transform .2s}
+.tmc:focus-visible{outline:3px solid #6A35F0;outline-offset:4px}
+@media(hover:hover){.tmc:hover{transform:translateY(-8px)}.tmc:hover img{transform:translateY(-8px) rotate(-6deg) scale(1.06)}.tmc:hover::after{transform:translateX(4px)}}
+@media(max-width:1180px){.tmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tmc:nth-child(n){background:linear-gradient(160deg,#A47CFF,#6A35F0);color:#fff}.tmc:is(:nth-child(4n+2),:nth-child(4n+3)){background:linear-gradient(160deg,#FFE16B,#FFB800);color:#1E1150}}
+@media(max-width:620px){.tmgrid{grid-template-columns:minmax(0,1fr)}.tmc:nth-child(odd){background:linear-gradient(160deg,#A47CFF,#6A35F0);color:#fff}.tmc:nth-child(even){background:linear-gradient(160deg,#FFE16B,#FFB800);color:#1E1150}}

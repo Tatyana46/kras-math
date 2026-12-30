@@ -1,0 +1,101 @@
+/* Доска в заданиях, кнопка «Скачать» и документ для сохранения в PDF */
+.kmdoska{position:fixed;right:18px;top:96px;width:min(560px,46vw);height:min(560px,calc(100vh - 130px));min-width:300px;min-height:260px;z-index:70;display:flex;flex-direction:column;background:#fff;border:2px solid #E1D2FB;border-radius:22px;box-shadow:0 22px 60px rgba(60,20,160,.32);overflow:hidden;resize:both}
+.kmdoska[hidden]{display:none}
+.kmdoska header{all:unset;display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid #E6DAFF;cursor:move;touch-action:none;background:#fff!important}
+.kmdoska header b{flex:1;min-width:0;font:700 15px Rubik,system-ui,sans-serif;color:#1E1150;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:6px}
+.kmdoska button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;border-radius:12px;background:linear-gradient(#fff,#F1E9FF);color:#4B1FC2;box-shadow:0 3px 0 #D3C0F8;font:700 20px Rubik,sans-serif}
+.kmdoska button:hover{background:#E9DDFF}.kmdoska button:focus-visible{outline:3px solid #FFB800;outline-offset:2px}.kmdoska button:disabled{opacity:.4;cursor:default}
+.kmdoska button[aria-pressed=true]{background:linear-gradient(#8F5CFF,#5A2BD8);color:#fff;box-shadow:0 3px 0 #3E1590}
+.kmdoska button svg{width:20px;height:20px}
+.kmdoska canvas{flex:1;min-height:0;width:100%;touch-action:none;display:block}
+.kdpop{position:absolute;right:10px;top:58px;z-index:2;background:#fff;border:1px solid #E6DAFF;border-radius:16px;box-shadow:0 14px 34px rgba(60,20,160,.25);padding:10px 12px;width:212px}
+.kdpop[hidden]{display:none}.kdpop small{display:block;font:500 13px Rubik,sans-serif;color:#5B4E8C;margin:4px 0 6px}
+.kdp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}.kmdoska .kdp button{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.kmdoska .kdp button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #7B3FE3}
+.kdw{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.kdw span{display:block;width:28px}
+@media(max-width:700px){.kmdoska{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:58vh;resize:none}}
+
+.kmdl{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:0;border-radius:15px;cursor:pointer;color:#3B1A00;background:linear-gradient(#FFD75A,#FFB800);box-shadow:0 4px 0 #E08A00;vertical-align:middle}
+.kmdl:hover{filter:brightness(1.05)}.kmdl:active{transform:translateY(3px);box-shadow:0 1px 0 #E08A00}.kmdl:disabled{opacity:.5}.kmdl:focus-visible{outline:3px solid #7B3FE3;outline-offset:2px}
+.kmbrd{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.kmsave{position:fixed;inset:0;z-index:90;background:rgba(30,17,80,.5);display:grid;place-items:center;padding:16px}
+.kmsv{background:#fff;border-radius:28px;padding:22px 24px;width:min(430px,100%);box-shadow:0 30px 80px rgba(30,10,100,.4);color:#1E1150;font-family:Rubik,system-ui,sans-serif}
+.kmsv h2{margin:0 0 12px;font-size:26px;font-weight:900}.kmsvl{display:grid;gap:10px}.kmsv p{margin:14px 0;font-size:14px;color:#5B4E8C}
+.kmsvl button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:13px 18px;border-radius:18px;background:linear-gradient(#fff,#F1E9FF);box-shadow:0 4px 0 #D3C0F8}
+.kmsvl button:hover{background:#E9DDFF}.kmsvl button:focus-visible,.kmsvx:focus-visible{outline:3px solid #FFB800;outline-offset:2px}
+.kmsvl b{display:block;font-size:18px}.kmsvl+.kmsvx{margin-top:14px}
+.kmsvx{border:0;background:none;color:#5521B9;font:600 16px Rubik,sans-serif;cursor:pointer;padding:6px 4px}
+
+/* листы для PDF: собираются за краем экрана, снимаются в картинку (skachat.js) */
+#kmdoc{position:absolute;left:-20000px;top:0;width:794px;text-align:left;pointer-events:none}
+#kmdoc .kdpg,#kmdoc .kdsrc{box-sizing:border-box;width:794px;padding:40px 46px 0;font:16px/1.5 KMRubik,Rubik,system-ui,sans-serif;color:#1E1150}
+#kmdoc .kdpg{position:relative;height:1123px;overflow:hidden}
+#kmdoc .kdin{display:flow-root}
+#kmdoc .kdft{position:absolute;right:46px;bottom:18px;font-size:12px;color:#5B4E8C}
+#kmdoc .kdh{display:flex;align-items:center;gap:16px;border-bottom:2px solid #5521B9;padding-bottom:10px;margin:0 0 16px}#kmdoc .kdh img{height:56px;width:auto}#kmdoc .kdh b{display:block;font-size:18px;line-height:1.3;color:#5521B9}#kmdoc .kdh b.kdth{font-size:16px;color:#1E1150;margin-top:2px}#kmdoc .kdh span{font-size:13px;color:#5B4E8C}#kmdoc .kdt{font-size:13px;font-weight:500;color:#5521B9;margin:0 0 4px}#kmdoc .kdlt{position:absolute;left:220px;right:46px;top:28px;height:42px;display:flex;align-items:center;justify-content:flex-end;font-size:13px;line-height:1.3;color:#5B4E8C;text-align:right}#kmdoc .kdlt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#kmdoc .kdh>div:not(.kdf){flex:1;min-width:0}#kmdoc .kdft{white-space:nowrap}#kmdoc .kdf{margin-left:auto;font-size:12px;line-height:1.9;white-space:nowrap}
+#kmdoc h2{font:800 20px/1.3 KMRubik,Rubik,system-ui,sans-serif;color:#1E1150;margin:6px 0 12px}#kmdoc .kdnote{font-size:13px;color:#5B4E8C;margin:0 0 10px}
+#kmdoc .kdq,#kmdoc .kds{display:flex;gap:12px;margin:0 0 18px}#kmdoc .kdq>div,#kmdoc .kds>div{flex:1;min-width:0}#kmdoc .kdans{margin-bottom:8px;align-items:center}
+#kmdoc .kdn{flex:none;box-sizing:border-box;min-width:30px;height:28px;border-radius:9px;background:#E9DDFF;color:#4B1FC2;display:flex;align-items:center;justify-content:center;font-weight:800;padding:0 6px}
+#kmdoc p{margin:0 0 6px;max-width:none}#kmdoc svg{max-width:360px;height:auto;max-height:320px}#kmdoc svg[data-shir]{max-width:540px;max-height:460px}#kmdoc mjx-container svg,#kmdoc .katex svg{max-width:none;max-height:none}#kmdoc .katex svg{height:inherit!important}
+#kmdoc table{border-collapse:collapse;width:auto}#kmdoc td,#kmdoc th{border:1px solid #C9B6EE;padding:5px 10px;text-align:left;vertical-align:middle}#kmdoc .katex table td{border:0;padding:0}
+#kmdoc .kda{margin-top:8px;color:#5B4E8C}#kmdoc .kdtr{display:flex;border:1px solid #C9B6EE;border-top:0;line-height:1.35}#kmdoc .kdtr.kdtt{border-top:1px solid #C9B6EE;background:#F1E9FF;font-size:14px;font-weight:700}#kmdoc .kdtr>b{flex:0 0 46px;display:flex;align-items:center;justify-content:center;padding:6px 0;color:#5521B9;background:#F8F4FF;border-right:1px solid #C9B6EE}#kmdoc .kdtr>div{flex:1 1 0;min-width:0;align-self:center;padding:6px 12px}#kmdoc .kdtr>div+b{border-left:1px solid #C9B6EE}#kmdoc .kdin>.kdtr:first-child{border-top:1px solid #C9B6EE}#kmdoc h2.kdrs{margin-top:26px}#kmdoc .kdpre{border:1px solid #C9B6EE;border-radius:12px;padding:10px 14px;margin:0 0 14px}
+.kmdoska .kmMI{display:inline-block;width:20px;height:20px;background:currentColor;-webkit-mask:var(--mi) center/contain no-repeat;mask:var(--mi) center/contain no-repeat}
+
+/* справочные материалы поверх задания (spravka.js) */
+.kmspr{display:inline-flex;align-items:center;justify-content:center;gap:8px}.kmspr svg{flex:none}
+.kmsprw{position:fixed;right:18px;top:104px;width:min(700px,calc(100vw - 36px));max-height:calc(100vh - 122px);z-index:75;display:flex;flex-direction:column;box-sizing:border-box;background:#F4EEFF;border:2px solid #CDBBFA;border-radius:24px;box-shadow:0 22px 60px rgba(60,20,160,.36);color:#1E1150;font-family:Rubik,system-ui,sans-serif;overflow:hidden}
+.kmsprw[hidden]{display:none}.kmsprw *{box-sizing:border-box}
+.kmsprw header{all:unset;position:static!important;background:none!important;box-shadow:none!important;color:#1E1150!important;display:flex;align-items:center;gap:10px;padding:12px 12px 10px 20px;cursor:move;touch-action:none}
+.kmsprw header b{color:#1E1150;flex:1;min-width:0;font-weight:800;font-size:17px;line-height:1.25}
+.kmsprw .ksx{all:unset;cursor:pointer;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#fff;color:#4B1FC2;font-weight:800;box-shadow:0 3px 0 #D3C0F8}
+.kmsprw nav{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}.kmsprw nav[hidden]{display:none}
+.kmsprw nav button{all:unset;cursor:pointer;padding:9px 13px;border-radius:14px;background:#fff;color:#4B1FC2;font-weight:700;font-size:14.5px;box-shadow:0 3px 0 #D3C0F8;transition:transform .15s,background .15s}
+.kmsprw nav button:hover{transform:translateY(-2px)}.kmsprw nav button[aria-pressed=true]{background:linear-gradient(#FFE16B,#FFB800);color:#2A1170;box-shadow:0 3px 0 #D98A00}
+.kmsprw button:focus-visible{outline:3px solid #7B3FE3;outline-offset:2px}
+.kmsprw .ksb{padding:2px 16px 18px;overflow:auto;min-height:0}
+.kmsprw .sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.kmsprw .sbox{background:#fff;border:0;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(85,33,185,.1)}.kmsprw .sbox.wide{grid-column:1/-1}
+.kmsprw .stitle{background:linear-gradient(#7B45F5,#5A2BD8);color:#fff;font:700 14.5px/1.3 Rubik,system-ui,sans-serif;padding:8px 14px;border-radius:0}
+.kmsprw .sbody{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;font:15px/1.6 Rubik,system-ui,sans-serif;color:#1E1150}.kmsprw .sbody>div{padding:0;overflow:visible;max-width:100%}
+.kmsprw .fline{margin:4px 0;line-height:1.7}.kmsprw .sfig svg{max-width:160px;max-height:130px;height:auto;display:block}
+.kmsprw table{border-collapse:collapse;width:100%;background:#fff;margin:0}.kmsprw .sbody>div:has(table){width:100%}.kmsprw td,.kmsprw th{border:1px solid #DCCDF8;text-align:center;padding:5px 4px;font-size:14px;color:#1E1150;background:#fff}.kmsprw th{background:#F1E9FF;font-weight:700}
+.stitle .katex,.stitle mjx-container,.stitle mjx-container *{color:#fff!important}
+@media(max-width:700px){.kmsprw{right:8px;left:8px;width:auto;top:auto;bottom:8px;max-height:78vh}.kmsprw .sgrid{grid-template-columns:minmax(0,1fr)}.kmsprw nav{gap:6px;padding:0 12px 12px}.kmsprw nav button{padding:8px 10px;font-size:13.5px}.kmsprw .ksb{padding:2px 12px 14px}.kmsprw td,.kmsprw th{padding:4px 1px;font-size:11.5px}}
+
+/* поле ответа: одна рамка на всём сайте */
+.inp,input.ans,.pr-p:not(.good):not(.bad) .pr-in{box-sizing:border-box;min-height:46px;border:2px solid #DCCBFF!important;border-radius:16px!important;background:#fff!important;color:#1E1150;padding:9px 16px!important;font:500 17px/1.3 Rubik,system-ui,sans-serif!important;box-shadow:none}
+.inp::placeholder,input.ans::placeholder,.pr-in::placeholder{color:#7A7391!important;opacity:1}
+.inp:focus,input.ans:focus,.pr-p:not(.good):not(.bad) .pr-in:focus{outline:0!important;border-color:#7B3FE3!important;box-shadow:0 0 0 4px rgba(123,63,227,.15)!important}
+/* списки утверждений в заданиях банка: номер со скобкой, текст с ровным отступом */
+.stmts{margin:10px 0 12px}.stmts .st{display:grid;grid-template-columns:1.7em minmax(0,1fr);gap:0 4px;margin:0 0 8px;line-height:1.5}.stmts .st>b{font-weight:700}
+.opts-fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 24px;margin:10px 0}.opts-fig>div{display:flex;align-items:center;gap:10px}
+.kmq .cap{font-weight:700;margin:12px 0 4px}.kmq .tail{margin-top:10px}.kmq td.cA{font-weight:700;text-align:center}
+/* «Доска» (только значок), «Скачать» и «Справка» одного размера (решение пользователя 2026-12-23) */
+button.kmdl,button.kmbrd,button.kmspr,.btn.kmbrd,.btn.kmspr,.chead .kmbrd,.chead .kmspr{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:none;width:128px;height:46px;min-height:0;margin:0;padding:0 8px!important;border-radius:15px;font:700 15px/1 Rubik,system-ui,sans-serif;white-space:nowrap}
+.kmbrd svg{width:26px;height:26px}
+@media(max-width:480px){button.kmdl,button.kmbrd,button.kmspr,.btn.kmbrd,.btn.kmspr,.chead .kmbrd,.chead .kmspr{width:112px;font-size:14px}.rtools{flex-wrap:wrap}}
+.kdlh{position:absolute;left:46px;top:34px;height:46px;width:auto}
+/* рисунки в едином стиле: без белой рамки, в своём размере (stil-risunkov.js) */
+.fig.xfig:has(svg[data-stil]){background:none;border:0;padding:0;max-width:100%}.fig.xfig svg[data-stil]{width:auto;max-width:100%;height:auto}
+
+/* кнопки задания только с рисунком: доска, теория, справка, флажок, скачать; название появляется подсказкой (решение пользователя 2026-12-28) */
+button.kmic,.btn.kmic,.chead .kmic,.kmtl .kmic{position:relative;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:52px;min-width:0;height:46px;min-height:0;padding:0!important;border-radius:15px;overflow:visible}
+.kmic svg{width:25px;height:25px;flex:none}
+.kmtl{display:flex;justify-content:flex-end;gap:10px;margin:0 0 12px}
+.rtools:has(.kmic){margin-left:auto}
+.kmic:focus-visible{outline:3px solid #FFB800;outline-offset:2px}
+.kmic[data-tip]::after{content:attr(data-tip);position:absolute;right:50%;top:calc(100% + 11px);transform:translateX(50%);z-index:60;padding:8px 12px;border-radius:11px;background:#1E1150;color:#fff;font:600 14px/1.2 Rubik,system-ui,sans-serif;letter-spacing:0;white-space:nowrap;box-shadow:0 8px 20px rgba(30,17,80,.3);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s,visibility .15s}
+/* длинная подсказка у правого края не выходит за экран */
+.kmosh[data-tip]::after{right:0;transform:none}
+.kmic:focus-visible::after{opacity:1;visibility:visible}
+@media(hover:hover){.kmic:hover::after{opacity:1;visibility:visible}}
+@media(max-width:480px){.kmtl,.rtools:has(.kmic){gap:8px}}
+/* на телефоне список разделов и строка пробника помещаются по ширине */
+@media(max-width:700px){.sel,.sel select{max-width:100%;min-width:0}.exbar{flex-wrap:wrap}}
+@media print{.kmtl{display:none!important}}
+
+/* тренажёр: под названием темы одна строка, уровни слева, кнопки задания справа (решение пользователя 2026-12-29) */
+.kmrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:12px 0 16px}
+.sheet .kmrow .kmlv{margin:0}.kmrow .rtools{margin-left:auto}
+.kmrow .kmlv-t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.kmrow .kz-bar{order:3;flex-basis:100%;margin:0}
+@media(max-width:620px){.kmrow .kmlv{flex:1 1 100%}}

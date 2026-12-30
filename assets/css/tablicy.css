@@ -1,0 +1,7 @@
+/* Таблицы квадратов и степеней (assets/js/tablicy.js) */
+.ktb{width:100%;margin:18px 0}
+.ktb>img{display:block;width:100%;height:auto;border-radius:18px;cursor:zoom-in}
+.ktb-b{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.sk-b .ktb{margin:0}
+@media(max-width:680px){.ktb>img{border-radius:8px}}
+@media print{.ktb-b{display:none!important}.ktb{break-inside:avoid}}

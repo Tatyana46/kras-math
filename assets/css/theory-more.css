@@ -1,0 +1,196 @@
+/* Оформление материалов из конспектов внутри статей */
+.tmore{margin-top:26px}
+.tmore h3.blk{font-size:18px;font-weight:800;margin:24px 0 10px;display:flex;gap:9px;align-items:center}
+.tmore h3.blk:before{content:"";width:9px;height:21px;border-radius:4px;background:linear-gradient(#FFE16B,#FFB800)}
+.tmore p.txt{font-size:16px;line-height:1.62;margin:10px 0}
+.tmore p.txt b{color:#4B1FC2}
+.tmore .def{background:#F1E9FF;border-left:7px solid #6A35F0;border-radius:18px;padding:15px 20px;margin:13px 0;font-size:16px;line-height:1.6}
+.tmore .def .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#6A35F0;margin-bottom:6px}
+.tmore .note{background:#FFF8DE;border:2px solid #FFE38A;border-radius:16px;padding:13px 18px;margin:13px 0;font-size:15px;line-height:1.6}
+.tmore .note b{color:#8A5A00}
+.tmore .formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.tmore .f{background:#fff;border:2px solid #E6DAFF;border-radius:16px;padding:14px 16px;box-shadow:0 6px 14px rgba(80,40,200,.07);overflow:visible}
+.tmore .f .fx{font-size:17px;line-height:1.6}
+.tmore .f .cap{font-size:13px;color:#5B4E8C;margin-top:6px;line-height:1.4}
+.tmore .alg{counter-reset:s;display:grid;gap:9px;margin:13px 0}
+.tmore .alg div{counter-increment:s;position:relative;padding:10px 16px 10px 50px;background:#F1E9FF;border-radius:14px;font-size:15.5px;line-height:1.55}
+.tmore .alg div:before{content:counter(s);position:absolute;left:11px;top:50%;transform:translateY(-50%);width:27px;height:27px;border-radius:9px;background:linear-gradient(#9B6BFF,#6A35F0);color:#fff;font-weight:800;font-size:13.5px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tmore .ex{background:#fff;border:2px solid #E6DAFF;border-radius:20px;padding:16px 20px;margin:13px 0;box-shadow:0 8px 18px rgba(80,40,200,.08)}
+.tmore .ex .eh{font-weight:800;font-size:12.5px;letter-spacing:1px;text-transform:uppercase;color:#6A35F0;margin-bottom:8px}
+.tmore .ex .q{font-size:16.5px;font-weight:600;line-height:1.65;margin-bottom:4px}
+.tmore .ex .step{font-size:16px;line-height:1.7;color:#2A1A63;margin:4px 0}
+.tmore .ans{display:inline-block;background:linear-gradient(#FFE16B,#FFB800);border-radius:12px;padding:7px 15px;font-weight:800;font-size:16.5px;margin-top:10px;box-shadow:0 4px 0 #E08A00}
+.tmore .ans small{font-weight:700;font-size:11.5px;letter-spacing:.5px;text-transform:uppercase;opacity:.75;display:inline-block;margin-right:8px}
+.tmore .figure{margin:18px 0;background:linear-gradient(#FBF8FF,#F3ECFF);border:2px dashed #CDBBFA;border-radius:22px;padding:16px 16px 10px}
+.tmore .figure .cap{text-align:center;font-size:13.5px;color:#5B4E8C;margin-top:8px;font-weight:600}
+.tmore .figure svg{display:block;width:100%;height:auto;max-width:100%}
+.tmore .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.tmore .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:center}
+.tmore .tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;margin:12px 0;overflow:hidden;border-radius:14px;border:2px solid #E6DAFF;background:#fff}
+.tmore .tbl th,.tmore .tbl td{padding:8px 10px;text-align:center;border-bottom:1px solid #E6DAFF;border-right:1px solid #E6DAFF}
+.tmore .tbl th{background:#F1E9FF;font-weight:800;color:#4B1FC2;font-size:13px;line-height:1.25}
+.tmore .tbl tr:last-child td{border-bottom:0}
+.tmore .tbl th:last-child,.tmore .tbl td:last-child{border-right:0}
+.tmore .tbl .hl{background:#FFF3C4}
+.tmore .checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tmore .checks span{background:#E9FBEF;border:2px solid #B7EFC8;color:#137A3A;font-weight:700;font-size:14px;padding:7px 13px;border-radius:12px}
+@media(max-width:1000px){.tmore .grid2,.tmore .grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.tmore .tbl{font-size:12.5px}}
+@media(max-width:640px){.tmore .tbl th,.tmore .tbl td{padding:6px 5px}}
+.tmore .def .tag{margin-right:8px}
+.tmore h3.blk{font-size:20px}
+.tmore p.txt{font-size:18px;line-height:1.72}
+.tmore .def{font-size:18px;line-height:1.68}
+.tmore .note{font-size:17px;line-height:1.68}
+.tmore .formulas{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.tmore .f{overflow:visible}
+.tmore .f .fx{font-size:21px;line-height:1.65}
+.tmore .f .cap{font-size:15px;line-height:1.45}
+.tmore .alg div{font-size:17.5px;line-height:1.62}
+.tmore .ex{padding:18px 22px}
+.tmore .ex .eh{font-size:13px}
+.tmore .ex .q{font-size:19px;line-height:1.62}
+.tmore .ex .step{font-size:18.5px;line-height:1.78}
+.tmore .ans{font-size:19px}
+.tmore .ans small{font-size:12.5px}
+.tmore .tbl{font-size:16.5px;table-layout:fixed}
+.tmore .tbl th,.tmore .tbl td{padding:9px 8px;overflow-wrap:anywhere}
+.tmore .tbl th{font-size:15px}
+.tmore .figure{padding:18px 16px 12px}
+.tmore .figure svg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
+.tmore .figure .cap{font-size:15px;line-height:1.45}
+.tmore p.txt,.tmore .def,.tmore .note,.tmore .f,.tmore .ex,.tmore .step,.tmore .q,.tmore .ans,.tmore .tbl,.tmore .figure{overflow-wrap:break-word}
+@media(max-width:640px){.tmore p.txt,.tmore .def{font-size:17px}}
+@media(max-width:640px){.tmore .note{font-size:16px}}
+@media(max-width:640px){.tmore .f .fx{font-size:20px}}
+@media(max-width:640px){.tmore .ex .q{font-size:18px}}
+@media(max-width:640px){.tmore .ex .step{font-size:17.5px}}
+@media(max-width:640px){.tmore .ans{font-size:18px}}
+@media(max-width:640px){.tmore .tbl{font-size:14px}}
+@media(max-width:640px){.tmore .tbl th,.tmore .tbl td{padding:6px 4px}}
+.tmore h3.blk{font-size:19px;font-weight:800;margin:26px 0 12px;display:flex;gap:9px;align-items:center}
+.tmore h3.blk:before{content:"";width:9px;height:22px;border-radius:4px;background:linear-gradient(#FFE16B,#FFB800)}
+.tmore .def{background:#F1E9FF;border-left:7px solid #6A35F0;border-radius:18px;padding:16px 20px;margin:14px 0;font-size:16px;line-height:1.55}
+.tmore .def .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#6A35F0;margin-bottom:6px}
+.tmore .note{background:#FFF8DE;border:2px solid #FFE38A;border-radius:16px;padding:14px 18px;margin:14px 0;font-size:15px;line-height:1.55}
+.tmore .formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.tmore .f{background:#fff;border:2px solid #E6DAFF;border-radius:16px;padding:14px 16px;box-shadow:0 6px 14px rgba(80,40,200,.07)}
+.tmore .f .fx{font-size:19px;font-weight:600;line-height:1.5}
+.tmore .alg{counter-reset:s;display:grid;gap:10px;margin:14px 0}
+.tmore .alg div{counter-increment:s;position:relative;padding:11px 16px 11px 52px;background:#F1E9FF;border-radius:14px;font-size:15.5px;line-height:1.5}
+.tmore .alg div:before{content:counter(s);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:9px;background:linear-gradient(#9B6BFF,#6A35F0);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.tmore .ex{background:#fff;border:2px solid #E6DAFF;border-radius:20px;padding:18px 20px;margin:14px 0;box-shadow:0 8px 18px rgba(80,40,200,.08)}
+.tmore .ex .eh{font-weight:800;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#6A35F0;margin-bottom:8px}
+.tmore .ex .q{font-size:17px;font-weight:600;line-height:1.6;margin-bottom:6px}
+.tmore .ex .step{font-size:16px;line-height:1.75;color:#2A1A63}
+.tmore .ans{display:inline-block;background:linear-gradient(#FFE16B,#FFB800);border-radius:12px;padding:8px 16px;font-weight:800;font-size:17px;margin-top:10px;box-shadow:0 4px 0 #E08A00}
+.tmore .ans small{font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;opacity:.75}
+.tmore .figure{margin:20px 0;background:linear-gradient(#FBF8FF,#F3ECFF);border:2px dashed #CDBBFA;border-radius:22px;padding:18px 18px 12px}
+.tmore .figure .cap{text-align:center;font-size:13.5px;color:#5B4E8C;margin-top:10px;font-weight:600}
+.tmore .sq-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tmore .sq h4{font-size:14px;font-weight:800;color:#4B1FC2;margin-bottom:8px;text-align:center}
+.tmore .sq-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.tmore .sq-grid b{display:block;text-align:center;font-size:12px;font-weight:700;color:#5B4E8C;padding:3px 0 1px;background:#fff;border-radius:8px 8px 0 0}
+.tmore .sq-grid i{display:block;text-align:center;font-style:normal;font-size:13.5px;font-weight:800;color:#4B1FC2;padding:1px 0 5px;background:#fff;border-radius:0 0 8px 8px}
+.tmore .sq-grid b.hl{background:#FFE9A8;color:#8A5A00}
+.tmore .sq-grid i.hl{background:#FFE9A8;color:#7A4A00}
+.tmore .flow{display:grid;gap:10px}
+.tmore .flow .row{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:6px}
+.tmore .flow .box{background:#fff;border:2px solid #E6DAFF;border-radius:14px;padding:10px 14px;font-size:14.5px;font-weight:600;text-align:center}
+.tmore .flow .box.q{background:linear-gradient(#EDE3FF,#E2D3FF);border-color:#CDBBFA}
+.tmore .flow .box.y{background:linear-gradient(#FFF3C4,#FFE9A0);border-color:#FFD24A}
+.tmore .flow .arr{text-align:center;color:#6A35F0;font-weight:900;font-size:20px}
+.tmore .flow .lbl{font-size:12px;font-weight:800;color:#5B4E8C;text-align:center;letter-spacing:.5px}
+.tmore .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.tmore .c3{background:#fff;border:2px solid #E6DAFF;border-radius:18px;padding:16px;box-shadow:0 8px 16px rgba(80,40,200,.07)}
+.tmore .c3 .n{width:34px;height:34px;border-radius:11px;background:linear-gradient(#FFE16B,#FFB800);display:grid;place-items:center;font-weight:900;margin-bottom:8px;box-shadow:inset 0 2px 0 rgba(255,255,255,.5)}
+.tmore .c3 h5{font-size:16px;font-weight:800;margin-bottom:5px}
+.tmore .c3 p{font-size:14px;color:#5B4E8C;line-height:1.45}
+.tmore .checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tmore .checks span{background:#E9FBEF;border:2px solid #B7EFC8;color:#137A3A;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px}
+@media(max-width:1000px){.tmore .sq-wrap{grid-template-columns:1fr}}
+@media(max-width:640px){.tmore .flow .row{grid-template-columns:1fr}}
+@media(max-width:640px){.tmore .flow .arr{transform:rotate(90deg)}}
+.tmore .ans small{display:inline-block;margin-right:8px}
+.tmore .ans{text-wrap:pretty}
+.tmore p.txt,.tmore .def,.tmore .note,.tmore .step,.tmore .q,.tmore .ans,.tmore .tbl{text-wrap:pretty}
+.tmore .figure svg{margin:0 auto}
+.tmore .figure .grid2 svg,.tmore .figure .grid3 svg{width:100%}
+.tmore .checks > span{background:#E9FBEF;border:2px solid #B7EFC8;color:#137A3A;font-weight:700;font-size:14px;padding:8px 14px;border-radius:12px}
+.tmore .figure svg{display:block;margin:0 auto;width:auto;max-width:100%;height:auto}
+.tmore .figure .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start;justify-items:center}
+.tmore .figure .grid2 .cap{margin-top:6px}
+.tmore .g-axis{stroke:#9C8CC6;stroke-width:1.6}
+.tmore .g-grid{stroke:#E4D9FB;stroke-width:1}
+.tmore .g-curve{stroke:#6A35F0;stroke-width:3;fill:none;stroke-linecap:round}
+.tmore .g-curve2{stroke:#FF9F1A;stroke-width:3;fill:none;stroke-linecap:round}
+.tmore .g-curve3{stroke:#12A150;stroke-width:3;fill:none;stroke-linecap:round}
+.tmore .g-shape{fill:#EFE4FF;stroke:#6A35F0;stroke-width:2.5;stroke-linejoin:round}
+.tmore .g-aux{stroke:#8B5CFF;stroke-width:2;stroke-dasharray:6 5;fill:none}
+.tmore .g-dot{fill:#4B1FC2}
+.tmore .g-t{font-family:Rubik,sans-serif;font-size:15px;font-weight:700;fill:#3A2A70}
+.tmore .g-ts{font-family:Rubik,sans-serif;font-size:13px;font-weight:600;fill:#5B4E8C}
+.tmore .g-th{font-family:Rubik,sans-serif;font-size:14px;font-weight:800;fill:#6A35F0}
+.tmore .cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:340px;margin:0 auto}
+.tmore .cells span{background:#fff;border:1.5px solid #E6DAFF;border-radius:8px;text-align:center;font-size:13.5px;font-weight:700;padding:5px 0;color:#3A2A70}
+.tmore .cells span.hl{background:#FFE9A8;border-color:#FFD24A;color:#7A4A00}
+.tmore .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0;font-weight:700}
+.tmore .chain .b{background:#fff;border:2px solid #E6DAFF;border-radius:12px;padding:8px 14px;font-size:16px;box-shadow:0 4px 10px rgba(80,40,200,.08)}
+.tmore .chain .b:first-child{background:linear-gradient(#EDE3FF,#E2D3FF);border-color:#CDBBFA}
+.tmore .chain .ar{color:#6A35F0;font-weight:900;font-size:15px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.tmore .chain .ar s{text-decoration:none;font-size:11px;color:#8A5A00;font-weight:800}
+.tmore .tbl{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border-radius:14px;overflow:hidden}
+.tmore .tbl th{background:#F1E9FF;color:#4B1FC2;text-align:left}
+.tmore .tbl th,.tmore .tbl td{border-bottom:1.5px solid #E6DAFF;vertical-align:top}
+.tmore .checks > span{display:inline-block}
+.tmore .exlist{margin:12px 0;padding-left:0;list-style:none}
+.tmore .exlist li{position:relative;padding:10px 16px 10px 44px;background:#fff;border:2px solid #E6DAFF;border-radius:14px;margin-bottom:9px;font-size:17px;line-height:1.55}
+.tmore .exlist li:before{content:"—";position:absolute;left:16px;color:#6A35F0;font-weight:900}
+.tmore .ex{padding:20px 24px}
+.tmore .ex .eh{line-height:1.5;margin-bottom:10px}
+.tmore .ex .q{line-height:1.72;margin-bottom:10px}
+.tmore .ex .step{line-height:2.02;margin-top:4px}
+.tmore p.txt{line-height:1.84}
+.tmore .def{line-height:1.8}
+.tmore .note{line-height:1.8}
+.tmore .f .fx{line-height:1.85}
+.tmore .f .cap{line-height:1.6}
+.tmore .alg div{line-height:1.72}
+.tmore .checks > span{padding:11px 16px;line-height:1.55}
+.tmore .ans{display:block;background:none;box-shadow:none;padding:0;margin-top:14px;font-size:19px;text-align:left}
+.tmore .scheme{display:grid;grid-template-columns:minmax(150px,1fr) 26px minmax(150px,1.05fr) 26px minmax(160px,1.25fr);
+  gap:12px 6px;align-items:center;margin:4px 0 6px}
+.tmore .sch-src{grid-column:1;grid-row:1/4;background:linear-gradient(#EDE3FF,#E2D3FF);border:2px solid #CDBBFA;border-radius:16px;
+  padding:16px 14px;text-align:center;line-height:1.5;font-weight:800;font-size:17px;display:flex;flex-direction:column;
+  justify-content:center;gap:6px;align-self:stretch}
+.tmore .sch-src span{font-weight:600;font-size:15px;color:#5B4E8C;line-height:1.4}
+.tmore .sch-box{background:#fff;border:2px solid #E6DAFF;border-radius:16px;padding:12px 14px;text-align:center;
+  font-weight:700;font-size:16.5px;line-height:1.45;min-width:0}
+.tmore .sch-box span{display:block;font-weight:600;font-size:15px;color:#5B4E8C;margin-top:5px;line-height:1.45}
+.tmore .sch-box.y{background:linear-gradient(#FFF8DE,#FFF3C4);border-color:#FFD24A}
+.tmore .sch-box.y span{color:#7A4A00}
+.tmore .sch-ar{color:#6A35F0;font-weight:900;font-size:22px;text-align:center;line-height:1}
+.tmore .ex .step{display:none}
+@media(max-width:760px){.tmore .scheme{grid-template-columns:1fr;gap:10px}}
+@media(max-width:760px){.tmore .sch-src{grid-column:1;grid-row:auto}}
+@media(max-width:760px){.tmore .sch-ar{transform:rotate(90deg);font-size:20px}}
+@media(max-width:760px){.tmore .ex{padding:16px 14px}}
+@media(max-width:760px){.tmore .ex .step{line-height:1.95}}
+.tmore .f:before,.tmore .ex:before{content:none}.tmore .ex{border-radius:18px}.tmore svg{max-width:100%;height:auto}.tmore .tbl{display:table}.tmore .step{margin:6px 0}
+.tmore mjx-container svg{max-width:none!important;height:auto}.tmore .fx,.tmore .f,.tmore p,.tmore .step{min-width:0;max-width:100%}.tmore .fx,.tmore mjx-container[display=true]{overflow-x:auto;overflow-y:hidden}.tmore .formulas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tmore .formulas>*{min-width:0;margin:0}.tmore .fx{line-height:1.9;font-size:17px}.tmore .f{font-size:15px}.tmore>*{max-width:100%}.tmore .tbl,.tmore .figure{overflow-x:auto}
+.tmore svg:not(mjx-container svg){overflow:visible}.tmore table{display:block;max-width:100%;overflow-x:auto}.tmore .fig,.tmore .figure{padding-left:14px;padding-right:14px}
+.tmore table{table-layout:auto!important}.tmore td,.tmore th{width:auto!important;overflow-wrap:normal}.tmore td mjx-container{white-space:nowrap}
+.tmore .tbl th,.tmore .tbl td{overflow-wrap:normal!important;word-break:normal}
+
+/* 2026-12-23: в теории и шпаргалках нет внутренних прокруток. Длинные формулы переносит, а таблицы вписывает tex.js (fit) */
+.tmore .fx,.tmore .f,.tmore .tbl,.tmore .figure,.tmore .fig,.tmore table,.tmore mjx-container,.art .f,.shp .f,.shp .fm,.shp .fx,.f,mjx-container[display="true"]{overflow:visible!important}
+.tmore table{display:table!important;max-width:none}
+mjx-container svg,.tmore mjx-container svg{max-width:100%!important}
+td mjx-container svg,.tmore td mjx-container svg{max-width:none!important}
+.txc{text-align:center;margin:8px 0;line-height:2.3}
+.tmore .figure svg:not(mjx-container svg),.tmore .fig svg:not(mjx-container svg){max-width:100%;min-width:0!important}
+.kt5 .katex-display{overflow:visible}
+table.tight td,table.tight th{padding:7px 5px!important;font-size:14px;overflow-wrap:break-word!important;hyphens:auto}
+.shp .fm .f1{background:none;border:0;padding:4px 0;margin:0;text-align:center}.shp .fg{align-items:stretch}.shp .fg>.fm,.shp .fg>.f{margin:0}.shp .fg{gap:14px}
+.shp .fn{font-size:15px;color:#4B3D80}
+.gr small{font-family:Rubik,system-ui,sans-serif}

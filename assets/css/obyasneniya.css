@@ -1,0 +1,24 @@
+/* Объяснения в статьях: определения, правила, доказательства, чертежи (разметку строит obyasneniya.js) */
+.ob-d,.ob-r,.ob-w,.ob-v{border-radius:18px;padding:15px 20px;margin:16px 0;font-size:17px;line-height:1.7;color:#1E1150}
+.ob-d{background:#F1E9FF;border-left:7px solid #7B3FE3}
+.ob-r{background:#EAF1FF;border-left:7px solid #2D6BE8}
+.ob-w{background:#fff;border:2px solid #E1D5FB}
+.ob-v{background:#FFF1FA;border:2px solid #F2B5E2}
+.ob-n{display:block;margin-bottom:5px;font-size:17px;font-weight:800;color:#4B1FC2}
+.ob-r>.ob-n{color:#1748B5}
+.ob-w ol{margin:6px 0 0;padding-left:1.4em}.ob-w li{margin:7px 0}
+.ob-l{margin:12px 0}.ob-l>p{margin:0 0 4px}.ob-l ul,.ob-l ol{margin:4px 0;padding-left:1.4em}.ob-l li{margin:7px 0}
+.art .ob-l li,.art .ob-w li{line-height:1.7}
+.ob-g{margin:18px 0;background:#FBF8FF;border:2px solid #E1D5FB;border-radius:20px;padding:16px}
+.ob-g>svg{display:block;width:100%;height:auto;margin:0 auto}
+.ob-c{text-align:center;margin-top:10px;font-size:16px;line-height:1.5;font-weight:500;color:#3B2A78;text-wrap:balance}
+.ob-t{width:100%;border-collapse:collapse;margin:16px 0;font-size:16.5px}
+.ob-t th,.ob-t td{border:1.5px solid #D9CBF8;padding:10px 12px;text-align:left;vertical-align:middle;line-height:1.5;overflow-wrap:break-word}
+.ob-t th{background:#EFE6FF;color:#3F179F;font-weight:800}
+.sk-b .ob-t{margin:0 auto;font-weight:500;font-size:17px}
+.sk-b .ob-t td,.sk-b .ob-t th{text-align:center}
+.sk-tab .sk-b>.ob-t{width:100%}
+svg[data-stil] .km-i{font-family:KMMath,"Times New Roman",serif;font-style:italic;font-size:1.08em}svg[data-stil] .km-n{font-family:KMMain,"Times New Roman",serif}svg[data-stil] .km-r{font-family:Rubik,Inter,system-ui,sans-serif;font-weight:500}
+svg[data-stil] .km-h{paint-order:stroke;stroke:#FBF8FF;stroke-width:4px;stroke-linejoin:round}
+.sk-fig .sk-b>svg[data-stil]{max-height:none}
+@media(max-width:640px){.ob-d,.ob-r,.ob-w,.ob-v{padding:13px 14px;font-size:16.5px}.ob-g{padding:10px 6px}.ob-t{font-size:14.5px}.ob-t th,.ob-t td{padding:7px 6px}.ob-w ol,.ob-l ul,.ob-l ol{padding-left:1.2em}}

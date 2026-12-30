@@ -1,0 +1,36 @@
+/* KrasMath · печать/скачивание вариантов и номеров ОГЭ (без префиксов: подключается как есть) */
+@media print{
+  @page{size:A4;margin:12mm 13mm 14mm}
+  body.og-printing{background:#fff!important}
+  body.og-printing > *:not(#ogPrint){display:none!important}
+  body.og-printing #ogPrint{display:block!important}
+}
+#ogPrint{display:none;color:#2A1B4E;font-size:12.5pt;line-height:1.45;background:#fff}
+#ogPrint .pr-wrap{width:100%;border-collapse:collapse}
+#ogPrint .pr-wrap td{padding:0}
+#ogPrint .pr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid #7B3FE3;padding:0 0 6px;margin-bottom:10px;font-size:10pt;color:#6B5E86}
+#ogPrint .pr-head img{height:34px;width:auto}
+#ogPrint .pr-title{font-size:18pt;margin:4px 0 2px;color:#5521B9}
+#ogPrint .pr-sub{margin:0 0 6px;color:#6B5E86;font-size:10.5pt}
+#ogPrint .pr-name{margin:6px 0 14px;font-size:11pt}
+#ogPrint .pr-part{font-size:14pt;margin:14px 0 6px;color:#5521B9;break-after:avoid}
+#ogPrint .pr-block{margin:0 0 10px}
+#ogPrint .pr-block h2{font-size:13pt;margin:8px 0 4px}
+#ogPrint .pr-task{break-inside:avoid;margin:0 0 12px;padding:8px 0 4px;border-bottom:1px dashed #E4D0F8}
+#ogPrint .pr-q p{margin:.25em 0}
+#ogPrint .pr-q > p:first-of-type{display:inline}
+#ogPrint .pr-n{color:#5521B9;margin-right:4px}
+#ogPrint .pr-blank{margin-top:6px;font-weight:600}
+#ogPrint .task__fig{display:flex;justify-content:center;margin:6px 0}
+#ogPrint .task__fig svg{max-width:100%;height:auto;max-height:190px;width:auto}
+#ogPrint .pr-block > .task__fig svg{max-height:330px}
+#ogPrint .pr-sol .task__fig svg{max-height:200px}
+#ogPrint table:not(.pr-wrap){border-collapse:collapse;margin:6px 0}
+#ogPrint table:not(.pr-wrap) th,#ogPrint table:not(.pr-wrap) td{border:1px solid #CDB6EE;padding:3px 7px;font-size:10.5pt}
+#ogPrint .pr-key{break-before:page}
+#ogPrint .pr-key h2{font-size:15pt;color:#5521B9;margin:0 0 8px}
+#ogPrint .pr-table td:first-child{min-width:3.5em;white-space:nowrap;text-align:center;font-weight:700}
+#ogPrint .pr-block + .pr-block{break-before:page}
+#ogPrint .pr-sol{break-inside:avoid-page;border-bottom:1px dashed #E4D0F8;padding:6px 0 8px;font-size:11pt}
+#ogPrint .pr-sol__h{color:#5521B9;margin-bottom:2px}
+#ogPrint .opts{margin:.3em 0}

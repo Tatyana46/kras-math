@@ -1,0 +1,25 @@
+/* Выбор уровня сложности в тренажёрах: объёмные кнопки в стиле кнопок класса (.kcls) */
+.kmlv{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 22px}
+.kmlv-t{font:800 18px/1.2 Rubik,system-ui,sans-serif;color:#2A1270;margin-right:4px}
+.kmlv button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:142px;min-height:46px;padding:10px 18px;border:0;border-radius:17px;cursor:pointer;color:#fff;font:800 17px/1.2 Rubik,system-ui,sans-serif;background:linear-gradient(#A47CFF,#6A35F0);box-shadow:0 5px 0 #4419B8,inset 0 2px 0 rgba(255,255,255,.35);transition:transform .2s ease,box-shadow .2s ease}
+.kmlv button:hover,.kmlv button.on{background:linear-gradient(#FFE16B,#FFB800);color:#1E1150;box-shadow:0 5px 0 #E08A00,inset 0 2px 0 rgba(255,255,255,.5)}
+.kmlv button:hover{transform:translateY(-3px)}.kmlv button:active{transform:translateY(3px);box-shadow:0 2px 0 #E08A00}
+.kmlv button:focus-visible{outline:3px solid #2A1270;outline-offset:3px}
+/* значок: одна, две или три ступеньки */
+.kmlv i{display:inline-flex;align-items:flex-end;gap:3px;height:18px}
+.kmlv i b{width:5px;height:7px;border-radius:2px;background:currentColor;opacity:.32}.kmlv i b:nth-child(2){height:12px}.kmlv i b:nth-child(3){height:18px}
+.kmlv i b:nth-child(1),.kmlv .l2 i b:nth-child(2),.kmlv .l3 i b{opacity:1}
+/* на листе с заданием */
+.sheet .kmlv{gap:9px;margin:14px 0 10px}.sheet .kmlv-t{font-size:16px}.sheet .kmlv button{min-width:126px;min-height:42px;padding:8px 14px;font-size:16px;border-radius:15px}
+@media(max-width:620px){.kmlv,.sheet .kmlv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kmlv-t{grid-column:1/-1;margin:0}.kmlv button,.sheet .kmlv button{min-width:0;padding:9px 4px;font-size:14px;gap:6px}.kmlv i{height:14px;gap:2px}.kmlv i b{width:4px;height:5px}.kmlv i b:nth-child(2){height:9px}.kmlv i b:nth-child(3){height:14px}}
+@media print{.kmlv{display:none}}
+@media(max-width:480px){.kmlv button i{display:none}}
+/* Количество заданий в серии: 10, 15 или 20 */
+.kmcnt{display:flex;align-items:center;gap:8px}.kmcnt span{font:800 16px/1.2 Rubik,system-ui,sans-serif;color:#2A1270;margin-right:2px}
+.kmcnt button{min-width:52px;min-height:42px;padding:8px 12px;border:0;border-radius:15px;cursor:pointer;color:#fff;font:800 16px/1.2 Rubik,system-ui,sans-serif;background:linear-gradient(#A47CFF,#6A35F0);box-shadow:0 5px 0 #4419B8,inset 0 2px 0 rgba(255,255,255,.35);transition:transform .2s ease,box-shadow .2s ease}
+.kmcnt button:hover,.kmcnt button.on{background:linear-gradient(#FFE16B,#FFB800);color:#1E1150;box-shadow:0 5px 0 #E08A00,inset 0 2px 0 rgba(255,255,255,.5)}
+.kmcnt button:hover{transform:translateY(-3px)}.kmcnt button:active{transform:translateY(3px);box-shadow:0 2px 0 #E08A00}.kmcnt button:focus-visible{outline:3px solid #2A1270;outline-offset:3px}
+.kmpar{display:flex;flex-wrap:wrap;align-items:center;gap:16px 34px;margin:0 0 22px}.kmpar .kmlv{margin:0}.kmpar .kmcnt span{font-size:18px}.kmpar .kmcnt button{min-height:46px;font-size:17px}
+.kmrow .kmcnt{order:2;flex-basis:100%}.cbx.off{opacity:.5}.cbx .tcb{flex:none}
+@media(max-width:620px){.kmcnt{flex:1 1 100%}.kmcnt button{flex:1}}
+@media print{.kmcnt{display:none}}
