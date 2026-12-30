@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Игра — KrasMath</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css"><script src="assets/vendor/katex/katex.min.js"></script><script src="assets/js/tex.js"></script><script src="assets/js/games/oform.js"></script>
+<style>.hubstub{display:none!important}</style></head><body>
+<!-- экран одной игры: открывается внутри games.html; ?p=пакет&g=игра&d=игра дня -->
+<div class="hubstub"><span id="coins"></span><div id="grades"></div><div id="games"></div><div id="daily"></div><span id="heroSay"></span><img id="heroOwl" alt=""><div id="rlist"></div><span id="rtitle"></span></div>
+<div id="play" class="on" role="dialog" aria-modal="true">
+  <div class="ptop"><button class="x" id="px" aria-label="Выйти">✕</button><div id="ptitle"></div><div class="chip" id="pchip"></div><div class="time" id="ptime"></div></div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="pbody" id="pbody"></div>
+</div>
+<link rel="stylesheet" href="assets/css/gamify.css"><script src="assets/js/gamify.js?v=2912"></script><script src="assets/js/kras-anim.js"></script>
+<script>
+const q=new URLSearchParams(location.search),p=/^[0-7]$/.test(q.get('p'))?q.get('p'):'0',g=(q.get('g')||'').replace(/[^a-z]/g,'');
+document.getElementById('daily').dataset.game=(q.get('d')||'').replace(/[^a-z]/g,'');
+window.KS={"kras-think": "assets/img/kras/kadry/dumaet-0.webp", "kras-cup": "assets/img/kras/kadry/kubok-0.webp", "kras-joystick": "assets/img/kras/stoit/joystick.webp", "kras-sad": "assets/img/kras/kadry/grust-0.webp", "kras-blitz": "assets/img/kras/stoit/blitz.webp", "kras-catch": "assets/img/kras/stoit/catch.webp", "kras-pairs": "assets/img/kras/stoit/pairs.webp", "kras-yesno": "assets/img/kras/stoit/yesno.webp", "kras-happy": "assets/img/kras/kadry/aplod-0.webp", "kras-peek": "assets/img/games/kras-peek.webp", "kras-wait": "assets/img/kras/kadry/dumaet-0.webp", "coin": "assets/img/gamify/aksion.webp", "cup": "assets/img/games/cup.webp", "kras": "assets/img/games/kras-catch.webp", "logo": "assets/img/ui/logo.png"};
+window.KMGclose=()=>{if(window.parent!==window)parent.postMessage('km-game-close','*');else location.href='games.html'};
+const css=f=>{const e=document.createElement('link');e.rel='stylesheet';e.href=f;return e};
+// пакеты 6 и 7 работают поверх пакета 5: у них общий экран игры
+const l=css('assets/css/games/igry-'+(p>5?5:p)+'.css'),files=p>5?[5,p]:[p];l.onload=()=>{
+ const ph=document.createElement('script');ph.src='assets/js/kras-phrases.js';ph.onload=ph.onerror=()=>{const next=()=>{if(!files.length)return KMGopen(g);const s=document.createElement('script');s.src='assets/js/games/igry-'+files.shift()+'.js';s.onload=next;document.body.append(s)};next()};document.body.append(ph)};
+document.head.append(l);
+if(p>5)document.head.append(css('assets/css/games/igry-'+p+'.css'));
+const o=document.createElement('link');o.rel='stylesheet';o.href='assets/css/games/oform.css';document.head.append(o);
+</script></body></html>

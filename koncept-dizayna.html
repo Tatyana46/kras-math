@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1ff">
+  <title>KrasMath — мягкая 3D-концепция</title>
+  <style>
+    :root{font-family:"Trebuchet MS",Arial,sans-serif;color:#2a175f;background:#f7f3ff;font-synthesis:none;text-rendering:optimizeLegibility;--ink:#2a175f;--violet:#6637d8;--purple:#814eec;--lav:#f0e8ff;--lav2:#e1d3ff;--yellow:#ffd84d;--paper:#fff;--muted:#6d6290}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-width:320px;background:radial-gradient(900px 530px at 88% 0%,#e4d8ff 0,transparent 70%),radial-gradient(620px 420px at 0% 40%,#fff5d6 0,transparent 72%),#f7f3ff;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .wrap{width:min(1260px,calc(100% - 48px));margin-inline:auto}
+    .note{padding:8px 14px;text-align:center;background:#f0e8ff;color:#6040ad;font-size:11px;font-weight:800;letter-spacing:.08em}
+    header{position:relative;z-index:5;display:flex;align-items:center;gap:22px;padding:14px 0 17px}
+    .logo{width:150px;flex:none}.logo img{width:100%;height:auto;filter:drop-shadow(0 5px 7px rgba(65,36,142,.15))}
+    .nav{display:flex;align-items:center;gap:3px;margin-left:auto;padding:6px;border:1px solid rgba(255,255,255,.9);border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 10px 24px rgba(65,41,131,.11),inset 0 1px 0 white;backdrop-filter:blur(14px)}
+    .nav a{padding:12px 15px;border-radius:999px;color:#625486;font-size:13px;font-weight:800;white-space:nowrap;transition:background .2s,color .2s,transform .2s}
+    .nav a:hover{background:#f0e8ff;color:#4925a3;transform:translateY(-1px)}
+    .nav a.current{color:#fff;background:linear-gradient(145deg,#8b5aee,#6233cf);box-shadow:0 4px 10px rgba(78,39,174,.22)}
+    .profile{display:grid;place-items:center;flex:none;width:50px;height:50px;border:3px solid white;border-radius:50%;background:linear-gradient(145deg,#ffe679,#ffc72e);box-shadow:0 6px 13px rgba(93,56,152,.18);font-size:21px}
+    .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:560px;gap:25px;padding:45px 56px 50px;border-radius:48px 48px 115px 48px;background:linear-gradient(135deg,#fff,#fbf8ff);box-shadow:0 18px 48px rgba(81,50,157,.12),inset 0 0 0 1px rgba(255,255,255,.9);overflow:hidden}
+    .hero:before{content:"";position:absolute;z-index:-1;right:-110px;top:-150px;width:650px;height:650px;border-radius:48% 52% 55% 45%/45% 45% 55% 55%;background:radial-gradient(circle at 34% 30%,#e5d7ff,#c8afff 64%,#b995fa);transform:rotate(-15deg)}
+    .hero:after{content:"";position:absolute;z-index:-1;left:-125px;bottom:-205px;width:400px;height:300px;border-radius:50%;background:radial-gradient(ellipse,#ffeeb3 0%,rgba(255,238,179,0) 72%)}
+    .hero-copy{position:relative;z-index:2;max-width:580px;padding:12px 0 0 10px}
+    .tag{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid #e6dafd;border-radius:999px;background:#fff;color:#653dbd;font-size:12px;font-weight:900;box-shadow:0 5px 12px rgba(74,42,154,.08)}
+    .tag i{width:8px;height:8px;border-radius:50%;background:#ffbc28;box-shadow:0 0 0 4px #fff1bb}
+    h1{max-width:610px;margin:23px 0 15px;color:#321b76;font-size:clamp(44px,6vw,72px);line-height:.98;letter-spacing:-.055em;font-weight:900;text-wrap:balance}
+    h1 span{display:inline-block;position:relative;color:#7041db}
+    h1 span:after{content:"";position:absolute;left:2px;right:2px;bottom:-6px;height:9px;border-radius:50%;background:var(--yellow);transform:rotate(-2deg);z-index:-1}
+    .hero-copy>p{max-width:470px;margin:24px 0 0;color:#655b83;font-size:17px;line-height:1.55}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:51px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:900;transition:transform .2s,box-shadow .2s}
+    .button.primary{color:#34205f;background:linear-gradient(180deg,#ffe779,#ffd03d);box-shadow:0 5px 0 #e1ad22,0 10px 20px rgba(155,102,12,.14)}
+    .button.secondary{color:#5d38b4;background:#f0e8ff;box-shadow:inset 0 0 0 1px #e3d6fb}
+    .button:hover{transform:translateY(-3px)}
+    .stage{position:relative;min-height:450px;display:grid;place-items:end center;perspective:900px}
+    .orb{position:absolute;left:50%;top:48%;width:min(395px,88%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 28%,#fffbd9 0%,#ffe681 52%,#ffc842 100%);box-shadow:0 19px 36px rgba(102,63,178,.18),inset -17px -20px 34px rgba(206,139,32,.14),inset 13px 15px 24px rgba(255,255,255,.8)}
+    .orb:before,.orb:after{content:"";position:absolute;inset:10%;border:2px solid rgba(111,70,202,.28);border-radius:50%;transform:rotateX(70deg) rotate(-23deg)}
+    .orb:after{inset:1%;border-color:rgba(255,255,255,.7);transform:rotateX(67deg) rotate(34deg)}
+    .owl{position:relative;z-index:2;width:min(350px,76%);max-height:430px;object-fit:contain;filter:drop-shadow(0 17px 16px rgba(75,45,139,.22));animation:float 5.2s ease-in-out infinite}
+    .float{position:absolute;z-index:3;display:grid;place-items:center;width:108px;height:108px;border:5px solid rgba(255,255,255,.9);border-radius:50%;background:linear-gradient(145deg,#fff,#f3edff);box-shadow:0 11px 22px rgba(66,39,133,.18),inset 0 0 0 1px #dfd2f7}
+    .float img{width:78px;height:78px;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(67,41,126,.13))}
+    .float.pi{top:29px;left:0;transform:rotate(-8deg)}.float.book{right:-2px;top:82px;width:121px;height:121px}.float.cube{left:5px;bottom:15px;width:88px;height:88px;background:linear-gradient(145deg,#fff9d4,#ffdf67)}
+    .bubble{position:absolute;z-index:4;right:0;bottom:33px;max-width:210px;padding:13px 17px;border-radius:22px 22px 7px 22px;background:#fff;color:#51338d;box-shadow:0 10px 22px rgba(70,43,134,.16);font-size:14px;font-weight:900}
+    .bubble:after{content:"";position:absolute;right:9px;bottom:-7px;width:15px;height:15px;background:#fff;transform:rotate(45deg)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:5px 0 27px}
+    .kicker{margin:0 0 9px;color:#8057d5;font-size:12px;font-weight:900;letter-spacing:.11em;text-transform:uppercase}
+    h2{margin:0;color:#321b76;font-size:clamp(31px,4vw,47px);line-height:1.02;letter-spacing:-.04em;font-weight:900}
+    .section-head>p{max-width:370px;margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+    .catalog{padding:32px 0 82px}
+    .tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+    .tile{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:244px;padding:23px 25px;border:1px solid rgba(255,255,255,.9);border-radius:35px;background:linear-gradient(145deg,#fff,#f3edff);box-shadow:0 11px 24px rgba(71,45,142,.1),inset 0 1px 0 #fff;overflow:hidden;transition:transform .25s,box-shadow .25s}
+    .tile:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-48px;top:-84px;border-radius:50%;background:radial-gradient(circle at 34% 35%,rgba(255,255,255,.93),rgba(213,194,255,.44) 64%,rgba(213,194,255,0) 70%)}
+    .tile:hover{transform:translateY(-5px);box-shadow:0 19px 34px rgba(71,45,142,.16),inset 0 1px 0 #fff}
+    .tile .no{position:relative;z-index:2;color:#987fca;font-size:12px;font-weight:900;letter-spacing:.08em}
+    .tile h3{position:relative;z-index:2;max-width:230px;margin:0 0 8px;color:#391f7e;font-size:25px;line-height:1.02;letter-spacing:-.035em}
+    .tile p{position:relative;z-index:2;max-width:245px;margin:0;color:#6d6387;font-size:14px;line-height:1.4}
+    .tile img{position:absolute;z-index:1;right:12px;bottom:7px;width:40%;height:72%;object-fit:contain;filter:drop-shadow(0 11px 11px rgba(69,43,129,.16));transition:transform .28s}
+    .tile:hover img{transform:translateY(-7px) rotate(-4deg)}
+    .tile .arrow{position:absolute;z-index:3;right:19px;top:17px;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#fff;color:#7148cc;box-shadow:0 4px 11px rgba(73,45,139,.12);font-size:20px;transition:transform .2s}
+    .tile:hover .arrow{transform:rotate(45deg)}
+    .tile.train{grid-column:span 6;grid-row:span 2;min-height:506px;background:linear-gradient(145deg,#e7dcff,#cdb8ff)}.tile.train:before{width:370px;height:370px;right:-62px;top:78px;background:radial-gradient(circle at 36% 30%,#fff,#aa86f5 69%,transparent 71%)}.tile.train img{width:54%;height:76%;right:3px;bottom:8px}
+    .tile.exam{grid-column:span 6;min-height:244px;background:linear-gradient(145deg,#fff5c8,#ffdf6a)}.tile.exam:before{background:radial-gradient(circle at 36% 30%,#fff,#ffeaa0 68%,transparent 70%)}
+    .tile.theory{grid-column:span 4;background:#fff}.tile.games{grid-column:span 4;background:linear-gradient(145deg,#f1e9ff,#dfd0ff)}.tile.board{grid-column:span 4;background:linear-gradient(145deg,#fff,#f8f2ff)}.tile.stereo{grid-column:span 4;background:linear-gradient(145deg,#e6dcff,#d8c6ff)}.tile.graph{grid-column:span 4;background:linear-gradient(145deg,#fff5cb,#ffe47f)}.tile.calc{grid-column:span 4;background:linear-gradient(145deg,#fff,#f1e8ff)}
+    .tile.theory img,.tile.games img,.tile.board img,.tile.stereo img,.tile.graph img,.tile.calc img{width:43%;height:64%;right:4px}
+    .today{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:25px;align-items:center;min-height:330px;margin:0 0 83px;padding:35px 48px;border-radius:44px;background:linear-gradient(135deg,#6e41d5,#5125b1);box-shadow:0 16px 34px rgba(74,43,155,.2);color:white;overflow:hidden}
+    .today:after{content:"";position:absolute;right:-80px;bottom:-175px;width:480px;height:330px;border-radius:50%;background:radial-gradient(ellipse,#b793ff,rgba(183,147,255,0) 70%);opacity:.5}
+    .today-copy{position:relative;z-index:2}.today .kicker{color:#ffe574}.today h2{max-width:550px;color:#fff;font-size:clamp(34px,4vw,51px)}.today p{max-width:470px;color:#eee7ff;font-size:15px;line-height:1.5}
+    .today .button{margin-top:7px}
+    .today-art{position:relative;z-index:1;min-height:250px;display:flex;align-items:end;justify-content:center}
+    .today-art:before{content:"";position:absolute;left:50%;bottom:16px;width:270px;height:115px;transform:translateX(-50%) rotate(-7deg);border-radius:50%;background:linear-gradient(150deg,#fff3bd,#ffd34b);box-shadow:0 11px 22px rgba(30,14,76,.2)}
+    .today-art img{position:relative;z-index:1;height:276px;width:270px;object-fit:contain;filter:drop-shadow(0 13px 12px rgba(29,13,72,.25))}
+    .detail{position:relative;margin:0 0 86px;padding:31px;border:1px solid #fff;border-radius:42px;background:linear-gradient(145deg,#fff,#f3edff);box-shadow:0 15px 36px rgba(71,45,142,.1)}
+    .detail-top{display:flex;align-items:center;gap:10px;margin-bottom:22px;color:#796b9e;font-size:13px;font-weight:800}.detail-top span{color:#b2a7ca}.detail-top b{margin-left:auto;padding:8px 13px;border-radius:99px;background:#efe8ff;color:#6842bd}
+    .detail-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:30px;align-items:start}
+    .detail-side{padding:24px;border-radius:30px;background:linear-gradient(150deg,#e9e0ff,#d8c5ff)}
+    .detail-side img{height:150px;width:100%;object-fit:contain;filter:drop-shadow(0 9px 8px rgba(65,41,132,.15))}
+    .detail-side h3{margin:13px 0 6px;color:#3d237f;font-size:21px}.detail-side p{margin:0;color:#695c8c;font-size:13px;line-height:1.45}
+    .detail-main h2{margin:4px 0 17px;font-size:36px}
+    .grades{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:0 0 21px}
+    .grades a{display:grid;place-items:center;min-height:57px;border-radius:19px;background:#eee7fb;color:#6642ba;font-weight:900;box-shadow:inset 0 -3px 0 #d9c9f4;transition:transform .18s,background .18s}
+    .grades a:hover,.grades a.selected{background:linear-gradient(#ffe97a,#ffd03c);color:#4b2c8e;transform:translateY(-2px);box-shadow:0 5px 11px rgba(131,89,23,.13)}
+    .topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+    .topic{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #eee8f7;border-radius:20px;background:#fff;box-shadow:0 5px 12px rgba(76,51,136,.05)}
+    .topic i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:13px;background:#f0e8ff;color:#7048ca;font-style:normal;font-weight:900}
+    .topic b{font-size:13px;color:#4a3978}.topic small{display:block;margin-top:3px;color:#9186aa;font-size:11px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:85px}
+    .step{padding:23px;border:1px solid #fff;border-radius:28px;background:rgba(255,255,255,.78);box-shadow:0 9px 22px rgba(71,45,142,.08)}
+    .step b{display:grid;place-items:center;width:43px;height:43px;margin-bottom:16px;border-radius:50%;background:#eee5ff;color:#7048ca;font-size:14px}
+    .step:nth-child(2) b{background:#ffe97a;color:#6842bd}.step:nth-child(3) b{background:#d9c7ff;color:#5530a9}
+    .step h3{margin:0 0 8px;color:#3b2578;font-size:19px}.step p{margin:0;color:#756b91;font-size:13px;line-height:1.45}
+    footer{padding:26px 0 34px;border-top:1px solid #e8def8;color:#80759e;font-size:13px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:18px}.foot strong{color:#5832b0}
+    @keyframes float{50%{transform:translateY(-10px) rotate(-1deg)}}
+    @media(max-width:980px){.hero{padding:38px;min-height:520px}.stage{min-height:390px}.orb{width:330px}.owl{width:300px}.tile.train{grid-column:span 6}.tile.exam{grid-column:span 6}.tile.theory,.tile.games,.tile.board,.tile.stereo,.tile.graph,.tile.calc{grid-column:span 4}.detail-grid{grid-template-columns:.8fr 1.2fr}.grades{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:700px){.wrap{width:min(100% - 28px,570px)}header{flex-wrap:wrap;gap:10px;padding:10px 0 14px}.logo{width:128px}.profile{margin-left:auto;width:43px;height:43px}.nav{order:3;width:100%;justify-content:space-between;gap:0;overflow:auto;padding:4px}.nav a{padding:10px 12px;font-size:12px}.hero{grid-template-columns:1fr;gap:0;min-height:0;padding:27px 22px 10px;border-radius:35px 35px 75px 35px}.hero-copy{padding:4px 0 0}.hero-copy>p{font-size:15px}.stage{min-height:330px;margin-top:5px}.orb{width:285px}.owl{width:248px;max-height:310px}.float{width:79px;height:79px;border-width:4px}.float img{width:58px;height:58px}.float.pi{left:-3px;top:15px}.float.book{right:-4px;top:43px;width:91px;height:91px}.float.cube{left:0;bottom:9px;width:70px;height:70px}.bubble{right:-4px;bottom:15px;max-width:155px;padding:10px 13px;font-size:12px}.catalog{padding:20px 0 60px}.section-head{align-items:flex-start;flex-direction:column;gap:12px}.section-head>p{font-size:14px}.tiles{gap:13px}.tile{min-height:207px;padding:18px;border-radius:27px}.tile.train{grid-column:span 12;grid-row:auto;min-height:345px}.tile.train:before{width:280px;height:280px;top:62px;right:-35px}.tile.train img{width:48%;height:72%}.tile.exam{grid-column:span 12;min-height:225px}.tile.theory,.tile.games,.tile.board,.tile.stereo,.tile.graph,.tile.calc{grid-column:span 6;min-height:200px}.tile h3{font-size:20px}.tile p{font-size:12px;max-width:60%}.tile img{width:49%;height:61%;right:0}.tile .arrow{width:33px;height:33px;right:12px;top:12px}.today{grid-template-columns:1fr;gap:0;padding:27px 22px 18px;border-radius:33px;margin-bottom:64px}.today h2{font-size:37px}.today p{font-size:14px}.today-art{min-height:230px}.today-art img{height:240px}.today-art:before{width:235px;height:95px}.detail{padding:20px;border-radius:31px;margin-bottom:65px}.detail-top{flex-wrap:wrap;font-size:11px}.detail-top b{margin-left:0}.detail-grid{grid-template-columns:1fr;gap:17px}.detail-side{display:grid;grid-template-columns:100px 1fr;align-items:center;column-gap:13px;padding:14px 17px;border-radius:23px}.detail-side img{grid-row:span 2;height:85px}.detail-side h3{margin:0}.detail-side p{font-size:12px}.detail-main h2{font-size:30px}.grades{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.grades a{min-height:44px;border-radius:14px;font-size:13px}.topic-list{gap:8px}.topic{padding:10px;border-radius:16px;gap:8px}.topic i{width:29px;height:29px}.topic b{font-size:11px}.topic small{font-size:10px}.steps{grid-template-columns:1fr;gap:10px;margin-bottom:60px}.step{padding:18px;border-radius:23px}.foot{align-items:flex-start;flex-direction:column}}
+    @media(max-width:430px){.nav a{padding:9px 8px;font-size:11px}.hero{padding-inline:18px}.hero h1{font-size:45px}.actions{gap:8px}.button{min-height:45px;padding:0 14px;font-size:12px}.tile.theory,.tile.games,.tile.board,.tile.stereo,.tile.graph,.tile.calc{grid-column:span 12;min-height:185px}.tile h3{font-size:23px}.tile p{font-size:13px;max-width:56%}.tile img{width:42%;height:72%}.topic-list{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="note">Концепция оформления · палитра и иллюстрации KrasMath</div>
+  <header class="wrap">
+    <a class="logo" href="#top" aria-label="KrasMath — главная"><img src="assets/img/ui/logo-polnyj.webp" alt="KrasMath"></a>
+    <nav class="nav" aria-label="Основные разделы"><a class="current" href="#sections">Обзор</a><a href="#sections">Учиться</a><a href="#practice">Практика</a><a href="#detail">Страницы</a><a href="#steps">Мой прогресс</a></nav>
+    <a class="profile" href="#steps" aria-label="Профиль">☺</a>
+  </header>
+  <main class="wrap" id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><span class="tag"><i></i>Математика с совёнком Красом</span><h1 id="hero-title">Открой красоту <span>математики!</span></h1><p>Изучай темы, решай задачи и готовься к экзаменам в мягком, понятном и живом пространстве.</p><div class="actions"><a class="button primary" href="#sections">Выбрать раздел <b>→</b></a><a class="button secondary" href="#practice">Попробовать задачу</a></div></div>
+      <div class="stage" aria-label="Совёнок Крас среди объёмных математических предметов"><div class="orb" aria-hidden="true"></div><div class="float pi"><img src="assets/img/art/pi.webp" alt=""></div><div class="float book"><img src="assets/img/skin/kubok-knigi.webp" alt=""></div><div class="float cube"><img src="assets/img/art/kvadrat.webp" alt=""></div><img class="owl" src="assets/img/pic/kras-privet.webp" alt="Совёнок Крас"><div class="bubble">Привет! С чего начнём? 🦉</div></div>
+    </section>
+    <section class="catalog" id="sections"><div class="section-head"><div><p class="kicker">Исследуй в своём темпе</p><h2>Выбери свой<br>раздел</h2></div><p>Крупные иллюстрации помогают быстро узнать нужный раздел, а мягкие цветовые поля собирают страницу в единую систему.</p></div>
+      <div class="tiles">
+        <a class="tile train" href="#practice"><span class="no">01 · ТРЕНАЖЁРЫ</span><span class="arrow">↗</span><div><h3>Тренируйся<br>по темам</h3><p>Новые задания, подсказки и решение по шагам.</p></div><img src="assets/img/art/trenazhery.webp" alt=""></a>
+        <a class="tile exam" href="#practice"><span class="no">02 · ЭКЗАМЕНЫ</span><span class="arrow">↗</span><div><h3>Подготовка к ОГЭ и ЕГЭ</h3><p>Задания, варианты и полезные материалы.</p></div><img src="assets/img/art/ekzameny.webp" alt=""></a>
+        <a class="tile theory" href="#detail"><span class="no">03 · ТЕОРИЯ</span><span class="arrow">↗</span><div><h3>Понятные правила</h3><p>Статьи и шпаргалки рядом.</p></div><img src="assets/img/art/teoriya.webp" alt=""></a>
+        <a class="tile games" href="#sections"><span class="no">04 · ИГРЫ</span><span class="arrow">↗</span><div><h3>Учёба в игре</h3><p>Счёт, логика и внимание.</p></div><img src="assets/img/art/igry.webp" alt=""></a>
+        <a class="tile board" href="#detail"><span class="no">05 · МАТБОРД</span><span class="arrow">↗</span><div><h3>Чертежи и построения</h3><p>Инструменты на интерактивной доске.</p></div><img src="assets/img/art/doska.webp" alt=""></a>
+        <a class="tile stereo" href="#detail"><span class="no">06 · СТЕРЕОЛАБ</span><span class="arrow">↗</span><div><h3>Геометрия в объёме</h3><p>Фигуры, сечения и развёртки.</p></div><img src="assets/img/art/stereolab.webp" alt=""></a>
+        <a class="tile graph" href="#detail"><span class="no">07 · ГРАФЛАБ</span><span class="arrow">↗</span><div><h3>Исследуй графики</h3><p>Меняй параметры и наблюдай.</p></div><img src="assets/img/art/graflab.webp" alt=""></a>
+        <a class="tile calc" href="#detail"><span class="no">08 · ЦИФРОЛАБ</span><span class="arrow">↗</span><div><h3>Считай с пониманием</h3><p>Примеры с разбором по шагам.</p></div><img src="assets/img/art/cifrolab.webp" alt=""></a>
+      </div>
+    </section>
+    <section class="today" id="practice"><div class="today-copy"><p class="kicker">Быстрый старт · задача дня</p><h2>Попробуй решить прямо сейчас</h2><p>Карточка задания становится частью страницы: мягкая рамка, просторная запись и заметная подсказка.</p><a class="button primary" href="#detail">Начать тренировку <b>→</b></a></div><div class="today-art"><img src="assets/img/pic/kras-noutbuk.webp" alt="Крас занимается за ноутбуком"></div></section>
+    <section class="detail" id="detail"><div class="detail-top"><span>Главная</span><span>›</span><span>Теория</span><b>Страница раздела · пример</b></div><div class="detail-grid"><aside class="detail-side"><img src="assets/img/art/teoriya.webp" alt="Иллюстрация раздела Теория"><h3>Теория</h3><p>Правила, формулы и разобранные примеры</p></aside><div class="detail-main"><p class="kicker">Выбери класс</p><h2>С чего начнём?</h2><div class="grades"><a href="#detail">5</a><a href="#detail">6</a><a class="selected" href="#detail">7</a><a href="#detail">8</a><a href="#detail">9</a><a href="#detail">10</a><a href="#detail">11</a></div><div class="topic-list"><a class="topic" href="#detail"><i>+</i><span><b>Алгебра</b><small>Темы и примеры</small></span></a><a class="topic" href="#detail"><i>△</i><span><b>Геометрия</b><small>Фигуры и доказательства</small></span></a><a class="topic" href="#detail"><i>ƒ</i><span><b>Функции</b><small>Графики и свойства</small></span></a><a class="topic" href="#detail"><i>π</i><span><b>Шпаргалки</b><small>Формулы под рукой</small></span></a></div></div></div></section>
+    <section class="steps" id="steps"><article class="step"><b>01</b><h3>Найди тему</h3><p>Меню и разделы помогают быстро перейти к нужному материалу.</p></article><article class="step"><b>02</b><h3>Разберись спокойно</h3><p>Округлые карточки и свободные отступы делают страницу легче.</p></article><article class="step"><b>03</b><h3>Отметь прогресс</h3><p>Сохраняй привычный путь и возвращайся к следующей теме.</p></article></section>
+  </main>
+  <footer><div class="wrap foot"><strong>KrasMath · математика с совёнком Красом</strong><span>Самостоятельный дизайн-макет</span></div></footer>
+</body>
+</html>
